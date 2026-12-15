@@ -67,6 +67,66 @@ const DATE = {
     mc('Ce algoritm de criptare asimetrică, publicat în 1977, se bazează pe dificultatea factorizării numerelor mari?','RSA',['AES','SHA-256','Cifrul lui Cezar'],'RSA (Rivest, Shamir, Adleman) folosește faptul că înmulțirea a două numere prime mari este ușoară, dar factorizarea produsului este foarte grea.','Securitate online') ]
  ]}
 };
+/* ===== Întrebări suplimentare: la fiecare joc se extrag aleatoriu 11 din ~23 ===== */
+const EXTRA = {
+ v:[
+  [ mc('Cu ce dispozitiv scoți un document pe hârtie?','Imprimanta',['Monitorul','Mouse-ul','Boxele'],'Imprimanta transformă documentul din calculator într-o pagină tipărită. Este dispozitiv de ieșire.'),
+    mc('Unde rămân fișierele tale salvate chiar și după ce oprești calculatorul?','Pe hard disk sau pe SSD',['În memoria RAM','În boxe','În monitor'],'Hard disk-ul și SSD-ul păstrează datele pe termen lung. Memoria RAM le ține doar cât timp calculatorul este pornit.') ],
+  [ mc('Ce înseamnă să „descarci” un fișier de pe internet?','Îl copiezi de pe internet pe calculatorul tău',['Îl ștergi de pe internet','Îl tipărești la imprimantă','Îl faci mai mic'],'Descărcarea (download) aduce o copie a fișierului pe calculatorul sau pe telefonul tău. Descarcă doar din surse de încredere.'),
+    mc('Ce este un motor de căutare, de exemplu Google?','Un site care te ajută să găsești pagini după cuvintele scrise de tine',['Un tip de antivirus','Un cablu de rețea','Un joc online'],'Scrii câteva cuvinte, iar motorul de căutare îți arată paginile care se potrivesc cel mai bine.') ],
+  [ mc('Un coleg îți cere parola de la contul tău, „ca să te ajute la joc”. Ce faci?','Nu o dau nimănui, nici prietenilor',['I-o dau, doar e coleg','I-o scriu pe un bilețel','I-o dau, dacă promite că nu o spune'],'Parola este secretul tău. Dacă o afli cineva, poate face lucruri în numele tău.','Siguranță pe internet'),
+    mc('Vezi pe internet o imagine care te sperie sau te supără. Ce faci?','Închid pagina și spun unui adult',['O trimit prietenilor','Caut încă una la fel','O postez pe contul meu'],'Nu ești vinovat că ai văzut-o. Un adult de încredere te poate ajuta și poate raporta conținutul.','Siguranță pe internet') ],
+  [ ord('Ordonează aceste numere scrise în sistemul binar, de la cel mai mic la cel mai mare:',['10','101','111','1000'],'În zecimal, ele sunt 2, 5, 7 și 8. Binarul 1000 este 8, deci cel mai mare.'),
+    mc('„Am litere, cifre și un spațiu lung, dar nu cânt la pian. Cu mine scrii pe calculator.” Ce sunt?','Tastatura',['Monitorul','Boxele','Camera web'],'Tastatura este dispozitiv de intrare: prin ea trimiți litere, cifre și comenzi calculatorului.','Ghicitoare') ],
+  [ mc('Cum se numește renul cu nasul roșu al lui Moș Crăciun?','Rudolf',['Dasher','Vixen','Comet'],'Rudolf este renul cu nasul roșu care luminează drumul săniei prin ceață.','Cadou-surpriză'),
+    mc('În ce țară se află satul „Moșului Crăciun”, din Laponia, de lângă orașul Rovaniemi?','Finlanda',['Italia','Egipt','Grecia'],'În Rovaniemi, în Finlanda, poți vizita satul lui Moș Crăciun și poți trimite scrisori de acolo.','Cadou-surpriză') ],
+  [ mc('Ce este un antivirus?','Un program care detectează și elimină programele periculoase',['Un virus mai mic și mai simpatic','Un tip de monitor','Un joc de cărți'],'Antivirusul caută programe periculoase și te avertizează. Trebuie ținut actualizat.','Siguranță pe internet'),
+    mc('Un prieten îți trimite un mesaj ciudat, cu un link la care nu te așteptai. Ce faci?','Îl întreb altfel dacă l-a trimis el și nu apăs',['Apăs imediat, e prietenul meu','Îl trimit la toată clasa','Scriu parola mea pe pagina deschisă'],'Contul prietenului poate fi spart. Linkurile neașteptate se verifică înainte să le deschizi.','Siguranță pe internet') ]
+ ],
+ vii:[
+  [ mc('În ce unitate de măsură se exprimă, de obicei, viteza procesorului?','GHz (gigahertzi)',['GB (gigaocteți)','dpi','Mbps'],'GHz arată câte miliarde de cicluri pe secundă face procesorul. GB măsoară memoria, iar Mbps viteza rețelei.'),
+    mc('Ce extensie are, de obicei, un document Microsoft Word modern?','.docx',['.xlsx','.pptx','.mp3'],'.docx este Word, .xlsx este Excel, .pptx este PowerPoint, iar .mp3 este un fișier audio.') ],
+  [ mc('Cum se numește adresa unică a unui dispozitiv într-o rețea, de exemplu 192.168.1.10?','Adresă IP',['Adresă URL','Cod poștal','Adresă de e-mail'],'Adresa IP identifică un dispozitiv în rețea. URL-ul este adresa unei pagini, de exemplu https://edudigi.ro.'),
+    mc('Ce este un mesaj „spam”?','Un mesaj nesolicitat, trimis în număr mare',['Un mesaj criptat','Un mesaj de la profesor','Un mesaj șters automat'],'Spamul înseamnă mesaje nedorite, adesea reclame sau încercări de păcălire. Nu apăsa pe linkurile din ele.') ],
+  [ mc('Care dintre acestea este o greșeală când e vorba de parole?','Să folosești aceeași parolă la mai multe conturi',['Să folosești un manager de parole','Să alegi o parolă lungă','Să schimbi parola după un atac'],'Dacă un site este spart, atacatorii încearcă aceeași parolă pe alte site-uri. Fiecare cont trebuie să aibă parola lui.','Siguranță pe internet'),
+    mc('Ce este „amprenta digitală” (urma ta online)?','Tot ce lași în urmă când folosești internetul: postări, comentarii, poze',['Amprenta degetului rămasă pe ecran','O parolă secretă','Un tip de virus'],'Ce postezi poate rămâne online mult timp, chiar dacă ștergi postarea. Gândește-te înainte să publici.','Siguranță pe internet') ],
+  [ mc('Cum se scrie în binar numărul zecimal 5?','101',['110','11','1001'],'5 = 4 + 1, deci 1·4 + 0·2 + 1·1, adică 101.'),
+    mc('În cifrul lui Cezar cu deplasare 1, litera A devine B. În ce se transformă litera Z?','A',['Y','B','Z'],'Alfabetul se „închide în cerc”: după Z se continuă cu A. Așa se calculează orice deplasare.') ],
+  [ mc('Cum se numește povestea lui Charles Dickens, cu zgârcitul Scrooge vizitat de trei spirite?','„Colind de Crăciun”',['„Oliver Twist”','„Marile speranțe”','„Alice în Țara Minunilor”'],'„Colind de Crăciun” a apărut în 1843. Scrooge devine mai bun după vizitele spiritelor.','Cadou-surpriză'),
+    mc('În ce lună este sărbătorit Sfântul Nicolae, când copiii primesc mici cadouri în ghete?','Decembrie',['Noiembrie','Ianuarie','Martie'],'Sfântul Nicolae se sărbătorește pe 6 decembrie, deci cu aproape trei săptămâni înainte de Crăciun.','Cadou-surpriză') ],
+  [ mc('Ce este un VPN?','O conexiune criptată prin care traficul tău trece printr-un alt server',['Un program de editat poze','Un tip de antivirus','O rețea Wi-Fi fără parolă'],'VPN-ul ascunde conținutul traficului față de rețeaua locală (de exemplu un Wi-Fi public). Nu te face invizibil pe internet.','Siguranță pe internet'),
+    mc('Ce face un keylogger?','Înregistrează în secret tastele apăsate, ca să afle parole',['Sortează fișierele pe disc','Face tastatura mai rapidă','Curăță virușii'],'Un keylogger este un program periculos. Antivirusul, actualizările și atenția la ce instalezi te protejează.','Siguranță pe internet') ]
+ ],
+ ix:[
+  [ mc('Ce afișează, în Python, print(len("brad"))?','4',['3','5','brad'],'Funcția len() numără caracterele șirului: b, r, a, d, deci 4.'),
+    mc('Ce tip de dată are în Python valoarea True?','bool',['str','float','list'],'bool este tipul logic: poate avea doar valorile True sau False. Se folosește în condiții (if, while).') ],
+  [ mc('Ce protocol este folosit, de obicei, pentru trimiterea e-mailurilor?','SMTP',['FTP','SSH','DNS'],'SMTP trimite mesajele; pentru citire se folosesc IMAP sau POP3.'),
+    mc('Câți octeți are 1 KiB (kibioctet)?','1024',['1000','512','2048'],'Prefixele binare (Ki, Mi, Gi) înseamnă puteri ale lui 2: 1 KiB = 2¹⁰ = 1024 de octeți.') ],
+  [ mc('Ce este ingineria socială în securitatea informatică?','Manipularea oamenilor ca să dezvăluie informații sau să facă o acțiune dăunătoare',['Un program care sparge parole','Un tip de rețea de socializare','Construirea unui site pentru școală'],'Atacatorii păcălesc oamenii, nu calculatoarele: se dau drept bancheri, colegi sau suport tehnic. Verifică mereu cine îți scrie.','Securitate online'),
+    mc('Ce este un atac „brute force” asupra unei parole?','Încercarea sistematică a tuturor combinațiilor posibile',['Un mesaj fals trimis de „bancă”','Instalarea unui antivirus','Interceptarea unui apel telefonic'],'Cu cât parola este mai lungă și mai variată, cu atât numărul de combinații crește foarte mult. De aceea contează lungimea.','Securitate online') ],
+  [ mc('Cât este 0xA (hexazecimal) în sistemul zecimal?','10',['1','11','16'],'În baza 16, cifrele sunt 0–9 și A–F; A = 10, B = 11, ... F = 15.'),
+    mc('Convertește numărul binar 1101 în zecimal.','13',['11','12','14'],'1101 = 1·8 + 1·4 + 0·2 + 1·1 = 13.') ],
+  [ mc('Primul e-mail, trimis în 1971 de Ray Tomlinson, a introdus un simbol folosit și azi în adrese. Care?','@',['#','&','%'],'Ray Tomlinson a ales simbolul @ ca să separe numele utilizatorului de numele calculatorului.','Cadou-surpriză'),
+    mc('În ce an a fost lansat primul iPhone?','2007',['2003','2010','2015'],'Primul iPhone a fost prezentat de Steve Jobs în ianuarie 2007 și a apărut la vânzare în vara aceluiași an.','Cadou-surpriză') ],
+  [ mc('Ce face comanda „git commit”?','Salvează în istoricul local un instantaneu al modificărilor pregătite',['Șterge repository-ul','Descarcă proiectul de pe server','Unește două ramuri'],'Commit-ul este un punct din istoric. Pentru a trimite commit-urile pe server se folosește apoi „git push”.'),
+    mc('Ce este un certificat SSL/TLS al unui site?','Un document digital care confirmă identitatea site-ului și permite conexiunea criptată',['O parolă a administratorului','O licență pentru reclame','Un tip de antivirus'],'Certificatul este emis de o autoritate de încredere. Browserul îl verifică înainte să afișeze lăcățelul.','Securitate online') ]
+ ],
+ xi:[
+  [ mc('Care este complexitatea parcurgerii complete a unui vector cu n elemente?','O(n)',['O(1)','O(log n)','O(n²)'],'Fiecare element este vizitat o singură dată, deci timpul crește liniar cu n.'),
+    mc('Ce este o clasă în programarea orientată pe obiecte?','Un șablon care descrie atributele și metodele obiectelor',['Un tip de buclă','Un fișier executabil','O variabilă globală'],'Din clasă se creează obiecte (instanțe). Clasa „Elev” poate avea atributele nume și clasă și metoda învață().') ],
+  [ mc('Ce port folosește implicit HTTPS?','443',['80','21','25'],'HTTP folosește portul 80, iar HTTPS portul 443. FTP folosește 21, iar SMTP 25.'),
+    mc('Care model de rețea are 7 straturi?','Modelul OSI',['Ethernet','Bluetooth','DNS'],'Modelul OSI are straturile: fizic, legătură de date, rețea, transport, sesiune, prezentare și aplicație.') ],
+  [ mc('La ce folosește „salt”-ul când stochezi o parolă ca hash?','Face hash-uri diferite pentru parole identice și îngreunează atacurile cu tabele precalculate',['Face parola mai scurtă','Permite decriptarea parolei','Accelerează autentificarea'],'Salt-ul este o valoare aleatoare adăugată parolei înainte de hash. Două conturi cu aceeași parolă vor avea hash-uri diferite.','Securitate online'),
+    mc('Schimbi în adresă „?cont=101” în „?cont=102” și vezi datele altui utilizator. Ce vulnerabilitate este?','IDOR (referință directă nesecurizată la obiecte)',['XSS','DDoS','Phishing'],'Serverul trebuie să verifice la fiecare cerere dacă utilizatorul are dreptul să vadă acel obiect, nu doar că este autentificat.','Securitate online') ],
+  [ mc('Care este valoarea zecimală a lui 0b1011?','11',['13','9','15'],'1011 în binar = 8 + 0 + 2 + 1 = 11.'),
+    mc('Cum se reprezintă −1 pe 8 biți, în complement față de 2?','11111111',['10000001','00000001','01111111'],'În complement față de 2, −1 înseamnă toți biții 1. Prin adunarea cu 1 se obține 100000000, adică 0 pe 8 biți.') ],
+  [ mc('Cine a inventat World Wide Web, în 1989, la CERN?','Tim Berners-Lee',['Bill Gates','Steve Jobs','Linus Torvalds'],'Tim Berners-Lee a propus WWW în 1989 și a creat primul browser și primul server web.','Cadou-surpriză'),
+    mc('Ce text afișează, prin tradiție, primul program scris într-un limbaj nou?','„Hello, World!”',['„Merry Christmas!”','„Test OK”','„Start”'],'„Hello, World!” este programul de început în aproape orice limbaj, popularizat de cartea despre limbajul C din 1978.','Cadou-surpriză') ],
+  [ mc('Ce este un atac „man-in-the-middle”?','Atacatorul interceptează, și uneori modifică, comunicarea dintre două părți',['Trimiterea masivă de cereri către un server','Spargerea parolei prin încercări repetate','Rularea unui script în browserul victimei'],'Un Wi-Fi public nesecurizat este un loc ușor pentru acest atac. HTTPS și VPN-ul reduc riscul.','Securitate online'),
+    mc('Ce spune principiul celui mai mic privilegiu?','Fiecare utilizator și program primește doar drepturile strict necesare',['Toți utilizatorii au drepturi de administrator','Parolele se schimbă zilnic','Datele se șterg după o zi'],'Dacă un cont este spart, pagubele rămân mici, pentru că acel cont nu avea drepturi în plus.','Securitate online') ]
+ ]
+};
+for(const k in EXTRA) EXTRA[k].forEach((l,i)=>DATE[k].stati[i].push(...l));
 const CLASE = [['v','V–VI','Început de drum'],['vii','VII–VIII','Gimnaziu'],['ix','IX–X','Liceu'],['xi','XI–XII','Liceu avansat']];
 window.MC_DATE = DATE;
 
@@ -285,7 +345,8 @@ function setDinCamera(intrebari){
 function porneste(clasa,nume,camera){
   let stati,titlu;
   if(camera){ stati=setDinCamera(camera.intrebari); titlu=camera.titlu; }
-  else { const d=DATE[clasa]; titlu=d.nume; stati=d.stati.map(l=>l.map(q=>({...q,items:q.items?q.items.slice():undefined,a:q.a?q.a.slice():undefined}))); }
+  else { const d=DATE[clasa]; titlu=d.nume; const NR=[2,2,2,2,1,2];
+    stati=d.stati.map((l,i)=>amesteca(l).slice(0,NR[i]).map(q=>({...q,items:q.items?q.items.slice():undefined,a:q.a?q.a.slice():undefined}))); }
   J={clasa,nume,camera:camera||null,titlu,statia:0,corecte:0,gresite:0,serie:0,nr:0,
      total:stati.reduce((s,l)=>s+l.length,0),set:stati};
   arata('harta'); $('b-nume').textContent=`🎅 ${nume} · ${titlu}`;
