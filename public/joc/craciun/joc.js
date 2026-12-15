@@ -1,10 +1,10 @@
 'use strict';
 /* ================== DATE: 6 stații, 11 întrebări / clasă ================== */
 const STATII = [
-  {n:'Atelierul elfilor',    cul:'#c0222f', tema:'Informatică de bază'},
-  {n:'Biblioteca fermecată', cul:'#7a4cb3', tema:'Literatură și istorie'},
-  {n:'Laboratorul de zăpadă',cul:'#17a2a2', tema:'Știință'},
-  {n:'Camera ghicitorilor',  cul:'#e08a1e', tema:'Ghicitori și logică'},
+  {n:'Atelierul elfilor',    cul:'#c0222f', tema:'Hardware și software'},
+  {n:'Biblioteca fermecată', cul:'#7a4cb3', tema:'Internet și istoria IT'},
+  {n:'Laboratorul de zăpadă',cul:'#17a2a2', tema:'Siguranță online'},
+  {n:'Camera ghicitorilor',  cul:'#e08a1e', tema:'Cifruri și ghicitori'},
   {n:'Depozitul cadourilor', cul:'#2f8f4e', tema:'Cadoul-surpriză'},
   {n:'Bradul magic',         cul:'#b8283a', tema:'Provocarea finală'}
 ];
@@ -16,55 +16,55 @@ const ord = (q,items,e) => ({t:'ord', tag:'Ordonează', q, items, e});
 const DATE = {
  v:{nume:'V–VI', stati:[
   [ mc('Care parte a calculatorului este „creierul” lui și execută instrucțiunile?','Procesorul',['Mouse-ul','Monitorul','Boxele'],'Procesorul (CPU) execută instrucțiunile programelor. Fără el, calculatorul nu ar ști ce să facă.'),
-    mc('Care dintre aceste dispozitive afișează rezultatul, deci este dispozitiv de ieșire?','Monitorul',['Tastatura','Mouse-ul','Microfonul'],'Monitorul ne arată imaginea. Tastatura, mouse-ul și microfonul sunt dispozitive de intrare: trimit informații calculatorului.') ],
-  [ mc('Cine a scris „Amintiri din copilărie”?','Ion Creangă',['Mihai Eminescu','Ion Luca Caragiale','Liviu Rebreanu'],'„Amintiri din copilărie” este opera lui Ion Creangă, scriitorul din Humulești.'),
-    ord('Ordonează în luna decembrie, de la prima la ultima sărbătoare:',['Sfântul Nicolae','Ajunul Crăciunului','Crăciunul','Revelionul'],'Ordinea corectă: Sfântul Nicolae (6 decembrie), Ajunul (24), Crăciunul (25) și Revelionul (31 decembrie).') ],
-  [ mc('Din ce este făcut un fulg de zăpadă?','Cristale de gheață',['Sare fină','Zahăr tos','Fulgi de bumbac'],'Fulgii se formează când vaporii de apă înghețați din nori se prind în cristale de gheață.'),
-    mc('Câte brațe are, de obicei, un fulg de zăpadă?','6',['4','8','12'],'Cristalele de gheață cresc în formă hexagonală, de aceea fulgii au, de obicei, 6 brațe.') ],
-  [ cif(1,'CSBE','BRAD','Fiecare literă a fost mutată cu o poziție înainte. Mergând înapoi: C→B, S→R, B→A, E→D, deci cuvântul este BRAD.'),
-    mc('„Am ecran și tastatură, încap în ghiozdan și lucrez ca un calculator mic.” Ce sunt?','Laptopul',['Frigiderul','Bicicleta','Cartea de povești'],'Laptopul este un calculator portabil, cu ecran și tastatură, pe care îl poți duce oriunde.','Ghicitoare') ],
-  [ mc('Cum se numește cântecul tradițional pe care copiii îl cântă de Crăciun, mergând din casă în casă?','Colindul',['Doina','Balada','Imnul'],'Colindul este cântecul tradițional de Crăciun; colindătorii merg din casă în casă și primesc nuci, mere și covrigi.','Cadou-surpriză') ],
-  [ ord('Ordonează unitățile de măsură pentru memorie, de la cea mai mică la cea mai mare:',['bit','octet (byte)','kilooctet (KB)','megaoctet (MB)'],'Un octet are 8 biți, un kilooctet are aproximativ o mie de octeți, iar un megaoctet are aproximativ o mie de kiloocteți.'),
-    mc('Calculatorul lucrează cu sistemul binar. Ce cifre folosește el?','Doar 0 și 1',['Cifrele de la 0 la 9','Doar 1 și 2','Doar 0 și 9'],'Sistemul binar are doar două cifre, 0 și 1, numite biți. Orice imagine, melodie sau text este o înșiruire de 0 și 1.') ]
+    mc('Care dintre acestea este un sistem de operare, adică programul care pornește și conduce calculatorul?','Windows',['Paint','Word','Calculatorul din Windows'],'Sistemul de operare (Windows, Linux, Android, macOS) pornește calculatorul și lasă celelalte programe să funcționeze. Paint și Word sunt aplicații.') ],
+  [ mc('Ce este un browser?','Programul cu care deschidem pagini de pe internet',['Un cablu de rețea','Un joc cu mașini','Un program de desen'],'Browserul (Chrome, Edge, Firefox) ne arată paginile web. Cu el intrăm pe site-uri, căutăm și învățăm online.'),
+    ord('Ordonează pașii pentru a trimite un e-mail:',['Intri în contul tău de e-mail','Apeși „Mesaj nou”','Scrii destinatarul și mesajul','Apeși „Trimite”'],'Mai întâi intri în cont, apoi deschizi un mesaj nou, îl completezi, iar la final îl trimiți.') ],
+  [ mc('Care dintre aceste parole este cea mai sigură?','Fulg!Brad#Ren84',['parola123','12345678','Ana2014'],'O parolă lungă, cu litere mari și mici, cifre și simboluri este greu de ghicit. Parolele scurte sau cu numele tău se sparg repede.','Siguranță pe internet'),
+    mc('Un necunoscut îți cere pe chat adresa de acasă. Ce faci?','Nu o dau și îi spun unui adult',['I-o dau, dacă pare amabil','O postez ca să o vadă și prietenii','Îi dau doar numărul de telefon'],'Datele personale (adresă, telefon, școală) nu se dau necunoscuților. Spune imediat unui adult de încredere.','Siguranță pe internet') ],
+  [ cif(2,'RCTQNC','PAROLA','Fiecare literă a fost mutată cu 2 poziții înainte. Înapoi: R→P, C→A, T→R, Q→O, N→L, C→A, deci PAROLA.'),
+    mc('„Sunt un cod secret pe care îl știi doar tu și îți păzesc contul de curioși.” Ce sunt?','Parola',['Mouse-ul','Imprimanta','Ecranul'],'Parola păzește contul tău. O ții secretă și nu o dai nimănui, nici măcar celui mai bun prieten.','Ghicitoare') ],
+  [ mc('Primul SMS din lume, trimis în 1992, avea textul:','„Merry Christmas”',['„Hello World”','„La mulți ani”','„Ajutor!”'],'Pe 3 decembrie 1992, Neil Papworth a trimis primul SMS, cu textul „Merry Christmas”.','Cadou-surpriză') ],
+  [ mc('Ce este un virus informatic?','Un program rău intenționat care strică sau fură date',['Un program care curăță calculatorul','Un joc nou pentru telefon','O boală care vine prin cablul de rețea'],'Virușii informatici sunt programe periculoase. Antivirusul, actualizările și atenția ta te ajută să te protejezi.','Siguranță pe internet'),
+    mc('Ai terminat tema pe un calculator din școală. Ce faci cu contul tău?','Mă deconectez (log out)',['Las pagina deschisă','Închid doar monitorul','Scriu parola pe birou'],'Dacă nu te deconectezi, următorul elev poate intra în contul tău. Deconectarea durează o secundă.','Siguranță pe internet') ]
  ]},
  vii:{nume:'VII–VIII', stati:[
   [ mc('Câți biți are un octet (byte)?','8',['4','10','16'],'Un octet are 8 biți și poate memora 256 de valori diferite (de la 0 la 255).'),
-    mc('Ce se întâmplă cu datele din memoria RAM atunci când oprești calculatorul?','Se pierd (RAM este memorie volatilă)',['Rămân salvate pentru totdeauna','Se copiază singure în cloud','Se transformă în fișiere PDF'],'RAM este memoria de lucru, volatilă: își pierde conținutul când nu mai are curent. De aceea salvăm documentele pe disc.') ],
-  [ mc('Charles Dickens a scris o poveste de Crăciun despre zgârcitul Ebenezer Scrooge. Cum se numește?','„Colind de Crăciun”',['„Oliver Twist”','„Marile speranțe”','„Alice în Țara Minunilor”'],'„Colind de Crăciun” a apărut în 1843. Scrooge devine mai bun după ce primește vizita a trei spirite.'),
-    ord('Ordonează invențiile, de la cea mai veche la cea mai nouă:',['Tiparul cu litere mobile (Gutenberg)','Telefonul (Bell)','Becul electric cu filament (Edison)','World Wide Web (Berners-Lee)'],'Gutenberg: aproximativ 1450; telefonul lui Bell: 1876; becul practic al lui Edison: 1879; World Wide Web: 1989.') ],
-  [ mc('La ce temperatură îngheață apa pură, la presiune atmosferică normală?','0 °C',['−10 °C','4 °C','32 °C'],'Apa pură îngheață la 0 °C. Cifra 32 este valoarea corespunzătoare pe scara Fahrenheit, nu pe cea Celsius.'),
-    mc('De ce vedem zăpada albă, deși un cristal de gheață este transparent?','Cristalele împrăștie lumina în toate direcțiile',['Zăpada conține sare albă','Norii o vopsesc în alb','Gheața absoarbe toate culorile'],'Mulțimea de cristale mici împrăștie lumina albă în toate direcțiile, așa că ochiul vede alb. Dacă ar absorbi toate culorile, ar părea neagră.') ],
+    mc('Ce se întâmplă cu datele din memoria RAM atunci când oprești calculatorul?','Se pierd (RAM este memorie volatilă)',['Rămân salvate pentru totdeauna','Se copiază singure în cloud','Se transformă în fișiere PDF'],'RAM este memoria de lucru, volatilă: își pierde conținutul când nu mai are curent. De aceea salvezi fișierele pe disc.') ],
+  [ mc('Ce înseamnă „www” dintr-o adresă web?','World Wide Web',['Wireless Wide Window','Web Wide Work','World Wi-Fi Web'],'World Wide Web („rețeaua mondială”) este colecția de pagini legate între ele prin linkuri, inventată de Tim Berners-Lee.'),
+    ord('Ordonează cronologic:',['Tiparul cu litere mobile (Gutenberg)','Telefonul (Bell)','World Wide Web (Berners-Lee)','Fondarea companiei Google'],'Gutenberg: aproximativ 1450; telefonul lui Bell: 1876; World Wide Web: 1989; Google: 1998.') ],
+  [ mc('Ce este phishing-ul?','Păcălirea ta, prin mesaje false, ca să-ți dai parola sau datele',['Un program de desen','O metodă de a mări viteza internetului','Copierea unui joc'],'Phishing-ul imită bănci, magazine sau rețele sociale ca să-ți fure datele. Nu apeși pe linkuri suspecte și verifici adresa expeditorului.','Siguranță pe internet'),
+    mc('Ce este autentificarea în doi pași (2FA)?','Pe lângă parolă, confirmi identitatea cu un al doilea element (de ex. un cod pe telefon)',['Scrii parola de două ori la rând','Ai două conturi pentru același site','Îți schimbi parola de două ori pe an'],'Chiar dacă cineva îți află parola, fără al doilea element nu poate intra în cont.','Siguranță pe internet') ],
   [ mc('Numărul binar 1010 este, în sistemul zecimal, egal cu:','10',['5','8','12'],'1010 în baza 2 înseamnă 1·8 + 0·4 + 1·2 + 0·1 = 10.'),
-    cif(3,'FROLQG','COLIND','Fiecare literă a fost mutată cu 3 poziții înainte. Înapoi: F→C, R→O, O→L, L→I, Q→N, G→D, deci COLIND.') ],
-  [ mc('Cum se numește renul cu nasul roșu care luminează drumul săniei lui Moș Crăciun?','Rudolf',['Dasher','Vixen','Prancer'],'Rudolf este renul cu nasul roșu, din povestea și din cântecul devenite celebre în anii 1930–1940. Ceilalți reni sunt Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner și Blitzen.','Cadou-surpriză') ],
-  [ mc('Ce protocol securizează conexiunea cu un site și apare ca „lăcățel” în browser?','HTTPS',['HTTP','FTP','SMTP'],'HTTPS este HTTP criptat (cu TLS). Lăcățelul arată că datele dintre tine și site nu pot fi citite ușor de alții.'),
-    mc('Ce valoare afișează formula =SUM(A1:A3) dacă A1 = 2, A2 = 3 și A3 = 5?','10',['5','23','235'],'Funcția SUM adună toate valorile din domeniul A1:A3: 2 + 3 + 5 = 10.') ]
+    cif(3,'YLUXV','VIRUS','Fiecare literă a fost mutată cu 3 poziții înainte. Înapoi: Y→V, L→I, U→R, X→U, V→S, deci VIRUS.') ],
+  [ mc('În ce an a fost trimis primul SMS din lume, cu textul „Merry Christmas”?','1992',['1985','2001','1979'],'Pe 3 decembrie 1992, inginerul Neil Papworth a trimis primul SMS, către un telefon Vodafone.','Cadou-surpriză') ],
+  [ mc('Ce protocol securizează conexiunea cu un site și apare ca „lăcățel” în browser?','HTTPS',['HTTP','FTP','SMTP'],'HTTPS este HTTP criptat (cu TLS). Lăcățelul arată că datele dintre tine și site nu pot fi citite ușor de alții, dar nu garantează că site-ul este de încredere.','Siguranță pe internet'),
+    mc('Ce face un firewall?','Filtrează traficul de rețea și blochează conexiunile suspecte',['Mărește viteza Wi-Fi-ului','Face copii de siguranță ale pozelor','Încarcă bateria laptopului'],'Firewall-ul („zid de foc”) decide ce conexiuni au voie să intre sau să iasă din calculator sau din rețea.','Siguranță pe internet') ]
  ]},
  ix:{nume:'IX–X', stati:[
   [ mc('Ce face un compilator?','Traduce tot programul în cod mașină, înainte de rulare',['Repară singur greșelile din cod','Șterge fișierele nefolosite','Conectează calculatorul la internet'],'Compilatorul transformă codul sursă într-un program executabil. Un interpretor, în schimb, execută codul instrucțiune cu instrucțiune.'),
     mc('Ce afișează, în Python, instrucțiunea print(7 // 2)?','3',['3.5','4','2'],'Operatorul // este împărțirea întreagă: 7 : 2 = 3 rest 1, deci rezultatul este 3. Pentru 3.5 s-ar fi folosit 7 / 2.') ],
-  [ mc('Cine este considerată primul programator din istorie, autoarea unui algoritm pentru Mașina Analitică a lui Babbage?','Ada Lovelace',['Grace Hopper','Margaret Hamilton','Hedy Lamarr'],'Ada Lovelace a descris, în notele sale din 1843, un algoritm pentru Mașina Analitică. Este considerată de mulți primul programator.'),
+  [ mc('Ce face un server DNS?','Traduce numele site-urilor (de ex. edudigi.ro) în adrese IP',['Criptează parolele utilizatorilor','Stochează e-mailurile','Blochează reclamele'],'DNS este „cartea de telefon” a internetului: tu scrii un nume, iar el găsește adresa IP a serverului.'),
     ord('Ordonează cronologic:',['ENIAC, unul dintre primele calculatoare electronice','Primul e-mail','Primul SMS („Merry Christmas”)','Lansarea primului iPhone'],'ENIAC: 1945–1946; primul e-mail: 1971; primul SMS, cu textul „Merry Christmas”: 3 decembrie 1992; primul iPhone: 2007.') ],
-  [ mc('Ce gaz absorb plantele din aer în timpul fotosintezei, inclusiv bradul?','Dioxid de carbon',['Oxigen','Azot','Heliu'],'Plantele iau dioxid de carbon din aer și apă din sol și, cu energia luminii, produc zahăr și oxigen.'),
-    mc('Cât este, aproximativ, viteza luminii în vid?','300 000 km/s',['3 000 km/s','30 000 km/s','3 000 000 km/s'],'Lumina parcurge aproximativ 299 792 km în fiecare secundă, adică în jur de 300 000 km/s.') ],
+  [ mc('Ce este un atac de tip „SQL injection”?','Introducerea de cod SQL într-un formular, ca să păcălești baza de date',['Trimiterea a milioane de cereri ca să cadă un site','Un virus trimis prin e-mail','Ghicirea parolei de Wi-Fi'],'Dacă un site nu verifică ce scrii în formular, atacatorul poate trimite comenzi SQL. Se previne cu interogări parametrizate.','Securitate online'),
+    mc('Ce înseamnă criptarea end-to-end într-un mesager?','Doar expeditorul și destinatarul pot citi mesajul',['Mesajul se șterge după ce este citit','Serverul aplicației poate citi toate mesajele','Mesajul se trimite doar prin Wi-Fi'],'La criptarea end-to-end, mesajul este criptat pe telefonul expeditorului și decriptat doar pe cel al destinatarului.','Securitate online') ],
   [ mc('Numărul hexazecimal 1F este, în sistemul zecimal, egal cu:','31',['15','16','47'],'1F în baza 16 înseamnă 1·16 + 15 = 31, pentru că litera F valorează 15.'),
-    cif(4,'WXIEYE','STEAUA','Fiecare literă a fost mutată cu 4 poziții înainte. Înapoi: W→S, X→T, I→E, E→A, Y→U, E→A, deci STEAUA.') ],
+    cif(4,'TLMWLMRK','PHISHING','Fiecare literă a fost mutată cu 4 poziții înainte. Înapoi: T→P, L→H, M→I, W→S, L→H, M→I, R→N, K→G, deci PHISHING.') ],
   [ mc('Cum se numește sistemul de operare creat de Linus Torvalds, care are ca mascotă un pinguin pe nume Tux?','Linux',['Windows','macOS','Solaris'],'Linux a fost creat în 1991 de Linus Torvalds. Mascota lui, pinguinul Tux, se potrivește perfect cu iarna.','Cadou-surpriză') ],
-  [ mc('Care este complexitatea căutării binare într-un șir sortat de n elemente?','O(log n)',['O(n)','O(n²)','O(1)'],'La fiecare pas, căutarea binară elimină jumătate din elemente, deci are nevoie de aproximativ log₂ n pași.'),
-    mc('Câți biți are o adresă IPv4?','32',['16','64','128'],'O adresă IPv4 are 32 de biți, scriși ca patru numere de la 0 la 255 (de exemplu 192.168.1.1). IPv6 are 128 de biți.') ]
+  [ mc('Câți biți are o adresă IPv4?','32',['16','64','128'],'O adresă IPv4 are 32 de biți, scriși ca patru numere de la 0 la 255 (de exemplu 192.168.1.1). IPv6 are 128 de biți.'),
+    mc('Ce este un atac DDoS?','Blocarea unui serviciu prin trimiterea unui număr uriaș de cereri',['Furtul unei parole printr-un mesaj fals','Un virus care criptează fișierele','Instalarea unui program fără licență'],'Într-un atac DDoS, mii de dispozitive trimit cereri în același timp, iar serverul nu mai poate răspunde utilizatorilor reali.','Securitate online') ]
  ]},
  xi:{nume:'XI–XII', stati:[
-  [ mc('Ce este recursivitatea?','O funcție care se apelează pe ea însăși, cu o condiție de oprire',['O buclă care nu se termină niciodată','O variabilă care se șterge singură','O metodă de sortare doar pentru liste'],'O funcție recursivă se reapelează cu o problemă mai mică și se oprește la cazul de bază, altfel ar depăși stiva de apeluri.'),
+  [ mc('Ce este recursivitatea?','O funcție care se apelează pe ea însăși, cu o condiție de oprire',['O buclă care nu se termină niciodată','O variabilă care se șterge singură','O metodă de sortare doar pentru liste'],'O funcție recursivă se reapelează cu o problemă mai mică și se oprește la cazul de bază, altfel ar rula la nesfârșit.'),
     mc('Care structură de date funcționează după principiul LIFO („ultimul intrat, primul ieșit”)?','Stiva',['Coada','Vectorul','Graful'],'Stiva scoate mai întâi ultimul element adăugat, ca teancul de farfurii. Coada funcționează după principiul FIFO.') ],
   [ mc('Ce cifru german din al Doilea Război Mondial a fost spart de echipa de la Bletchley Park, în care a lucrat Alan Turing?','Enigma',['Cifrul lui Cezar','Cifrul Vigenère','Algoritmul RSA'],'Mașina Enigma producea mesaje criptate pentru armata germană. Spargerea ei, cu ajutorul unor mașini numite „bombe”, a grăbit sfârșitul războiului.'),
     ord('Ordonează cronologic:',['Notele Adei Lovelace despre Mașina Analitică','Articolul lui Turing despre mașina de calcul','Primul mesaj prin ARPANET','Prima versiune a nucleului Linux'],'Notele Adei Lovelace: 1843; Alan Turing, „On Computable Numbers”: 1936; primul mesaj ARPANET: 1969; Linux: 1991.') ],
-  [ mc('Cum se numește particula de lumină?','Fotonul',['Electronul','Neutronul','Protonul'],'Lumina este formată din fotoni, particule fără masă de repaus, care se deplasează cu viteza luminii.'),
-    mc('Care element chimic, cu simbolul Si, stă la baza majorității cipurilor electronice?','Siliciul',['Sodiul','Sulful','Staniul'],'Siliciul este semiconductor: poate conduce sau nu curentul, în funcție de condiții. Din el se fac tranzistoarele din procesoare.') ],
+  [ mc('Ce proprietate esențială are o funcție hash criptografică (de ex. SHA-256)?','Din hash nu poți reconstrui practic mesajul inițial',['Hash-ul poate fi decriptat cu o cheie secretă','Hash-ul are mereu lungimea mesajului','Are nevoie de două chei, una publică și una privată'],'Hash-ul este o amprentă la sens unic. Site-urile serioase păstrează parolele ca hash (cu „salt”), nu în clar.','Securitate online'),
+    mc('Care este diferența dintre criptarea simetrică și cea asimetrică?','Simetrica folosește aceeași cheie pentru criptare și decriptare; asimetrica, o pereche de chei (publică și privată)',['Simetrica folosește două chei, asimetrica una singură','Simetrica merge doar online, asimetrica doar offline','Simetrica nu folosește deloc chei'],'AES este simetric (rapid, aceeași cheie). RSA este asimetric: criptezi cu cheia publică, iar decriptezi doar cu cea privată.','Securitate online') ],
   [ mc('Valoarea zecimală a numărului hexazecimal 0xFF este:','255',['256','16','15'],'FF în baza 16 înseamnă 15·16 + 15 = 255, cea mai mare valoare ce încape într-un octet.'),
-    cif(7,'JYHJPBU','CRACIUN','Fiecare literă a fost mutată cu 7 poziții înainte. Înapoi: J→C, Y→R, H→A, J→C, P→I, B→U, U→N, deci CRACIUN.') ],
+    cif(7,'JYPWAHYL','CRIPTARE','Fiecare literă a fost mutată cu 7 poziții înainte. Înapoi: J→C, Y→R, P→I, W→P, A→T, H→A, Y→R, L→E, deci CRIPTARE.') ],
   [ mc('Ce limbaj de programare, creat de Guido van Rossum, are numele inspirat de un grup britanic de comedie și nu de un șarpe?','Python',['Java','Ruby','Rust'],'Python este numit după serialul comic „Monty Python’s Flying Circus”. Șarpele a venit abia ca mascotă.','Cadou-surpriză') ],
-  [ mc('Care este complexitatea medie a algoritmului QuickSort?','O(n log n)',['O(n)','O(n²)','O(log n)'],'În medie, QuickSort face aproximativ n·log n comparații. În cazul cel mai nefavorabil, ajunge la O(n²).'),
-    mc('Ce instrucțiune SQL folosești pentru a citi date dintr-un tabel?','SELECT',['INSERT','DROP','ALTER'],'SELECT interoghează tabelele. INSERT adaugă rânduri, DROP șterge obiecte, iar ALTER modifică structura.') ]
+  [ mc('Ce atac face ca un site să afișeze, fără filtrare, un script scris de atacator, care apoi rulează în browserul victimei?','XSS (cross-site scripting)',['DDoS','Brute force','Man-in-the-middle'],'La XSS, textul introdus de utilizator este afișat nefiltrat și rulează ca script. Se previne prin validarea și „escaparea” datelor.','Securitate online'),
+    mc('Ce algoritm de criptare asimetrică, publicat în 1977, se bazează pe dificultatea factorizării numerelor mari?','RSA',['AES','SHA-256','Cifrul lui Cezar'],'RSA (Rivest, Shamir, Adleman) folosește faptul că înmulțirea a două numere prime mari este ușoară, dar factorizarea produsului este foarte grea.','Securitate online') ]
  ]}
 };
 const CLASE = [['v','V–VI','Început de drum'],['vii','VII–VIII','Gimnaziu'],['ix','IX–X','Liceu'],['xi','XI–XII','Liceu avansat']];
@@ -273,11 +273,22 @@ let J=null;   // starea jocului
 const NR_INTREBARI=[2,2,2,2,1,2];
 function intrebariStatie(k){ return J.set[k-1]; }
 
-function porneste(clasa,nume){
-  const d=DATE[clasa];
-  J={clasa,nume,statia:0,corecte:0,gresite:0,serie:0,nr:0,total:11,
-     set:d.stati.map(l=>l.map(q=>({...q,items:q.items?q.items.slice():undefined,a:q.a?q.a.slice():undefined})))};
-  arata('harta'); $('b-nume').textContent=`🎅 ${nume} · ${d.nume}`;
+function setDinCamera(intrebari){
+  const q=intrebari.map(x=>({t:'mc',tag:'Întrebare de la profesor',q:x.q,a:[x.o[x.c],...x.o.filter((_,i)=>i!==x.c)],e:x.e||'Răspunsul corect este marcat mai sus.'}));
+  const n=q.length-1, baza=Math.floor(n/5), extra=n%5, stati=[[],[],[],[],[],[]]; let p=0, r=0;
+  for(let s=0;s<6;s++){
+    const cnt=s===4?1:baza+(r++<extra?1:0);
+    for(let c=0;c<cnt;c++) stati[s].push(q[p++]);
+  }
+  return stati;
+}
+function porneste(clasa,nume,camera){
+  let stati,titlu;
+  if(camera){ stati=setDinCamera(camera.intrebari); titlu=camera.titlu; }
+  else { const d=DATE[clasa]; titlu=d.nume; stati=d.stati.map(l=>l.map(q=>({...q,items:q.items?q.items.slice():undefined,a:q.a?q.a.slice():undefined}))); }
+  J={clasa,nume,camera:camera||null,titlu,statia:0,corecte:0,gresite:0,serie:0,nr:0,
+     total:stati.reduce((s,l)=>s+l.length,0),set:stati};
+  arata('harta'); $('b-nume').textContent=`🎅 ${nume} · ${titlu}`;
   harta(); actualizeazaHarta(); window.scrollTo(0,document.body.scrollHeight);
   setTimeout(()=>deruleazaLa(1),60);
 }
@@ -422,7 +433,7 @@ function bonus(serie){
 function rezultat(){
   const p=Math.round(J.corecte*100/J.total), sus=J.corecte*100/J.total>90, mij=!sus&&J.corecte*100/J.total>=60;
   const card=$('rez-card'); card.replaceChildren();
-  const rezumat=el('div',{class:'rezumat'},el('span',{class:'pil',text:`✔ Corecte: ${J.corecte}`}),el('span',{class:'pil',text:`✖ Greșite: ${J.gresite}`}),el('span',{class:'pil',text:`Clasa ${DATE[J.clasa].nume}`}));
+  const rezumat=el('div',{class:'rezumat'},el('span',{class:'pil',text:`✔ Corecte: ${J.corecte}`}),el('span',{class:'pil',text:`✖ Greșite: ${J.gresite}`}),el('span',{class:'pil',text:J.camera?J.titlu:`Clasa ${DATE[J.clasa].nume}`}));
   let titlu,emoji,mesajTxt;
   if(sus){ emoji='🏆'; }
   else if(mij){ emoji='⭐'; mesajTxt=`Ai salvat aproape tot Crăciunul, ${J.nume}! Încă puțin și iei nota 10. Mai încearcă: acum știi unde sunt capcanele!`; }
@@ -435,12 +446,17 @@ function rezultat(){
   else card.append(el('p',{class:'mesaj',text:mesajTxt}));
   card.append(rezumat);
   const rep=el('button',{class:'btn verde',type:'button',text:mij?'Mai încearcă 🔁':'Joacă din nou 🔁'});
-  rep.addEventListener('click',()=>{ confettiOprit(); porneste(J.clasa,J.nume); });
+  rep.addEventListener('click',()=>{ confettiOprit(); porneste(J.clasa,J.nume,J.camera); });
   const alt=el('button',{class:'btn auriu',type:'button',text:'Alege altă clasă'});
   alt.addEventListener('click',()=>{ confettiOprit(); arata('start'); });
+  if(J.camera) alt.textContent='Alt cod sau altă clasă';
   card.append(rep,alt);
   arata('rez'); window.scrollTo(0,0);
+  if(J.camera) trimiteRezultat();
   if(sus) confetti(220);
+}
+function trimiteRezultat(){
+  try{ fetch(`/api/escape/${J.camera.cod}/rezultat`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nume:J.nume,corecte:J.corecte,total:J.total})}).catch(()=>{}); }catch(e){}
 }
 function confettiOprit(){ cancelAnimationFrame(cRaf); cx.clearRect(0,0,innerWidth,innerHeight); }
 
@@ -458,15 +474,31 @@ function deseneazaClase(){
     c.append(b);
   }
 }
-$('btn-start').addEventListener('click',()=>{
+$('btn-start').addEventListener('click',async()=>{
   const nume=$('nume').value.trim().replace(/\s+/g,' ');
   const er=$('eroare-start');
+  const cod=$('cod').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(!nume){ er.textContent='Scrie mai întâi numele tău sau al echipei.'; $('nume').focus(); return; }
-  if(!clasaAleasa){ er.textContent='Alege clasa, ca să primești întrebările potrivite.'; return; }
+  if(cod){
+    if(cod.length!==6){ er.textContent='Codul are 6 caractere (litere și cifre).'; $('cod').focus(); return; }
+    er.textContent='Caut escape room-ul…'; $('btn-start').disabled=true;
+    try{
+      const r=await fetch('/api/escape/'+cod); const d=await r.json().catch(()=>({}));
+      if(!r.ok){ er.textContent=d.error||'Codul nu există sau escape room-ul este închis.'; return; }
+      er.textContent=''; salveaza('mc-nume',nume); salveaza('mc-cod',cod);
+      porneste('',nume,d);
+    }catch(e){ er.textContent='Nu m-am putut conecta. Verifică internetul și încearcă din nou.'; }
+    finally{ $('btn-start').disabled=false; }
+    return;
+  }
+  if(!clasaAleasa){ er.textContent='Scrie codul de la profesor sau alege clasa.'; return; }
   er.textContent=''; salveaza('mc-nume',nume); salveaza('mc-clasa',clasaAleasa);
   porneste(clasaAleasa,nume);
 });
 $('nume').addEventListener('keydown',e=>{ if(e.key==='Enter') $('btn-start').click(); });
+$('cod').addEventListener('keydown',e=>{ if(e.key==='Enter') $('btn-start').click(); });
+$('cod').addEventListener('input',()=>{ $('cod').value=$('cod').value.toUpperCase().replace(/[^A-Z0-9]/g,''); });
+try{ const c=new URLSearchParams(location.search).get('cod'); if(c) $('cod').value=c.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6); }catch(e){}
 const deschideAj=()=>{ $('ajutor').hidden=false; document.body.style.overflow='hidden'; $('aj-inchide').focus(); };
 const inchideAj=()=>{ $('ajutor').hidden=true; document.body.style.overflow=$('foaie').hidden?'':'hidden'; };
 $('btn-ajutor').addEventListener('click',deschideAj); $('btn-aj2').addEventListener('click',deschideAj); $('aj-inchide').addEventListener('click',inchideAj);

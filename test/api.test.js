@@ -401,3 +401,45 @@ test('sarcini: profesorul dă o sarcină, elevul predă o lucrare, profesorul o 
   await call('DELETE', `/api/profesor/sarcini/${s.id}`, null, tp);
   assert.deepStrictEqual((await call('GET', '/api/elev/sarcini', null, te)).body, []);
 });
+
+test('escape room cu cod: profesorul creează, elevii intră fără cont', async () => {
+  const tp = (await call('POST', '/api/profesor/inregistrare', { nume: 'Escape Prof', utilizator: 'escprof', parola: 'parola-sigura' })).body.token;
+  const tAlt = (await call('POST', '/api/profesor/inregistrare', { nume: 'Alt Prof', utilizator: 'escalt', parola: 'parola-sigura' })).body.token;
+  const intrebari = Array.from({ length: 7 }, (_, i) => ({ q: `Întrebarea numărul ${i + 1}?`, o: ['Da', 'Nu', 'Poate'], c: i % 3, e: 'Pentru că așa este.' }));
+  assert.strictEqual((await call('POST', '/api/profesor/escape', { titlu: 'Securitate', intrebari })).status, 401);
+  assert.strictEqual((await call('POST', '/api/profesor/escape', { titlu: 'Securitate', intrebari: intrebari.slice(0, 3) }, tp)).status, 400);
+  assert.strictEqual((await call('POST', '/api/profesor/escape', { titlu: 'Securitate', intrebari: [{ ...intrebari[0], c: 5 }, ...intrebari.slice(1)] }, tp)).status, 400);
+  assert.strictEqual((await call('POST', '/api/profesor/escape', { titlu: 'Securitate', intrebari: [{ ...intrebari[0], o: ['Da', 'da'] }, ...intrebari.slice(1)] }, tp)).status, 400);
+  const r = await call('POST', '/api/profesor/escape', { titlu: 'Securitate pe internet', intrebari }, tp);
+  assert.strictEqual(r.status, 200);
+  assert.match(r.body.cod, /^[A-Z2-9]{6}$/);
+
+  // Elevul nelogat primește întrebările doar cu codul (și litere mici sunt acceptate).
+  const g = await call('GET', `/api/escape/${r.body.cod.toLowerCase()}`);
+  assert.strictEqual(g.status, 200);
+  assert.strictEqual(g.body.intrebari.length, 7);
+  assert.strictEqual((await call('GET', '/api/escape/AAAAAA')).status, 404);
+  assert.strictEqual((await call('GET', '/api/escape/ab')).status, 404);
+
+  // Rezultate: validate față de numărul real de întrebări.
+  assert.strictEqual((await call('POST', `/api/escape/${r.body.cod}/rezultat`, { nume: 'Echipa 1', corecte: 6, total: 7 })).status, 200);
+  assert.strictEqual((await call('POST', `/api/escape/${r.body.cod}/rezultat`, { nume: 'Echipa 2', corecte: 9, total: 7 })).status, 400);
+  assert.strictEqual((await call('POST', `/api/escape/${r.body.cod}/rezultat`, { nume: 'Echipa 2', corecte: 3, total: 11 })).status, 400);
+
+  // Doar profesorul care l-a creat îl vede, cu rezultate.
+  const det = (await call('GET', `/api/profesor/escape/${r.body.id}`, null, tp)).body;
+  assert.strictEqual(det.rezultate.length, 1);
+  assert.strictEqual(det.rezultate[0].nume, 'Echipa 1');
+  assert.strictEqual((await call('GET', `/api/profesor/escape/${r.body.id}`, null, tAlt)).status, 404);
+  assert.deepStrictEqual((await call('GET', '/api/profesor/escape', null, tAlt)).body, []);
+  const lista = (await call('GET', '/api/profesor/escape', null, tp)).body;
+  assert.strictEqual(lista[0].jucatori, 1);
+  assert.strictEqual(lista[0].nrIntrebari, 7);
+
+  // Închis: elevii nu mai pot intra; șters: dispare.
+  await call('POST', `/api/profesor/escape/${r.body.id}/stare`, { deschis: false }, tp);
+  assert.strictEqual((await call('GET', `/api/escape/${r.body.cod}`)).status, 404);
+  assert.strictEqual((await call('DELETE', `/api/profesor/escape/${r.body.id}`, null, tAlt)).status, 404);
+  assert.strictEqual((await call('DELETE', `/api/profesor/escape/${r.body.id}`, null, tp)).status, 200);
+  assert.deepStrictEqual((await call('GET', '/api/profesor/escape', null, tp)).body, []);
+});

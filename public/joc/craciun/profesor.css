@@ -1,0 +1,43 @@
+:root{--rosu:#c0222f; --rosu2:#8e1420; --verde:#1f7a46; --auriu:#f0c030; --crem:#fff5de; --hartie:#fdf0c8; --maro:#5b3a1e; --text:#2d1b12}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0; min-height:100vh; color:var(--text); background:#fbeed0; font:17px/1.45 "Trebuchet MS","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.sus{background:linear-gradient(#d82e3c,#a51826); color:#ffe27a; text-align:center; padding:16px 16px 22px; border-bottom:4px solid #d9a93a}
+.sus h1{margin:4px 0; font-size:1.6rem; text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.sus p{margin:0; color:#ffeebb; font-size:.95rem}
+.inapoi{display:inline-block; color:#fff; text-decoration:none; font-weight:700; font-size:.9rem; opacity:.9}
+.pagina{max-width:760px; margin:0 auto; padding:16px}
+.card{background:var(--crem); border:3px solid #d9a93a; border-radius:18px; padding:16px; margin:0 0 16px; box-shadow:0 6px 16px rgba(80,30,10,.18)}
+.card h2{margin:0 0 8px; color:var(--rosu2); font-family:Georgia,serif}
+.mesaj{text-align:center; padding:20px}
+.eroare{color:#b3202f; font-weight:700; min-height:1.3em}
+.ok{color:#1b6e3d; font-weight:700}
+label{display:block; font-weight:800; margin:12px 0 4px}
+input[type=text],textarea{width:100%; font:inherit; padding:10px 12px; border:2px solid #d4a85a; border-radius:12px; background:#fff; color:var(--text)}
+textarea{min-height:72px; resize:vertical}
+input:focus,textarea:focus{outline:3px solid #2a7fff; outline-offset:1px}
+.btn{font:inherit; font-weight:800; border:0; border-radius:14px; padding:12px 18px; min-height:48px; color:#fff; cursor:pointer; background:linear-gradient(#d82e3c,#a51826); box-shadow:0 4px 0 #7a0f19}
+.btn:active{transform:translateY(3px); box-shadow:0 1px 0 #7a0f19}
+.btn.verde{background:linear-gradient(#2d9a58,#1b6e3d); box-shadow:0 4px 0 #0f4f2d}
+.btn.mic{padding:8px 12px; min-height:40px; font-size:.9rem}
+.btn.gol{background:#fff; color:var(--rosu2); border:2px solid var(--rosu2); box-shadow:none}
+.btn:disabled{opacity:.55; cursor:default}
+.rand{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px}
+.camera{border:2px dashed #d4a85a; border-radius:14px; padding:12px; margin:12px 0; background:#fffaf0}
+.camera h3{margin:0 0 4px; font-size:1rem; display:flex; justify-content:space-between; align-items:center; gap:8px}
+.var{display:flex; gap:8px; align-items:center; margin:6px 0}
+.var input[type=radio]{width:24px; height:24px; accent-color:#1b6e3d; flex:none}
+.var input[type=text]{flex:1}
+.indiciu{font-size:.85rem; opacity:.75; margin:2px 0 6px}
+.cod-mare{font-size:2.4rem; font-weight:900; letter-spacing:.3em; text-align:center; color:var(--rosu2); background:#fff; border:3px dashed #d9a93a; border-radius:16px; padding:10px 0 10px .3em; margin:10px 0; user-select:all}
+.lista{list-style:none; padding:0; margin:0}
+.lista li{border-top:2px dotted #d4a85a; padding:12px 0}
+.lista li:first-child{border-top:0}
+.titlu-r{font-weight:800; font-size:1.05rem}
+.cod-mic{display:inline-block; background:#fff; border:2px solid #d9a93a; border-radius:8px; padding:1px 8px; font-weight:900; letter-spacing:.15em; color:var(--rosu2)}
+.pil{display:inline-block; background:#fff; border:2px solid #d4a85a; border-radius:999px; padding:1px 10px; font-size:.85rem; font-weight:700; margin-right:4px}
+.pil.inchis{border-color:#b3202f; color:#b3202f}
+table{width:100%; border-collapse:collapse; margin-top:8px; font-size:.95rem}
+th,td{text-align:left; padding:6px 8px; border-bottom:1px solid #e6cf9b}
+@media (max-width:480px){.cod-mare{font-size:1.9rem}}
+@media print{.sus,.rand,.btn{display:none}}

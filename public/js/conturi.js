@@ -85,7 +85,7 @@
       render();
     } }, 'Ieșire');
     if (!sesiune) z.replaceChildren(h('a', { class: 'chip small red', href: '#/intra' }, 'Intră în cont'));
-    else if (sesiune.rol === 'profesor') z.replaceChildren(h('a', { class: 'chip small', href: '#/profesor' }, 'Panoul profesorului'), h('a', { class: 'chip small', href: '#/profesor/indrumar' }, 'Îndrumar'), h('a', { class: 'chip small', href: '#/profesor/resurse' }, 'Resurse'), iesire);
+    else if (sesiune.rol === 'profesor') z.replaceChildren(h('a', { class: 'chip small', href: '#/profesor' }, 'Panoul profesorului'), h('a', { class: 'chip small', href: '#/profesor/indrumar' }, 'Îndrumar'), h('a', { class: 'chip small', href: '#/profesor/resurse' }, 'Resurse'), h('a', { class: 'chip small', href: '/joc/craciun/profesor.html' }, '🎄 Escape room'), iesire);
     else z.replaceChildren(h('a', { class: 'chip small', href: '#/sarcini' }, 'Sarcinile mele'), h('a', { class: 'chip small', href: '#/teste' }, 'Testele mele'), h('a', { class: 'chip small', href: '#/elev', title: 'Progresul meu' }, `👤 ${sesiune.nume}`), iesire);
   }
 

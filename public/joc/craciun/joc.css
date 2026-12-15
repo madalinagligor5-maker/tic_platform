@@ -259,3 +259,5 @@ input[type=text]{
 .rand-cadou{display:flex; justify-content:center; margin:6px 0}
 .cadou-svg .raze-rot{transform-box:fill-box; transform-origin:center; animation:roteste 12s linear infinite}
 .foaie-in::before{content:""; display:block; height:8px; margin:-2px -2px 10px; border-radius:8px 8px 0 0; background:repeating-linear-gradient(135deg,#c9202e 0 14px,#fff 14px 28px)}
+.optional{font-weight:500; opacity:.7; font-size:.85em}
+#cod{letter-spacing:.25em; text-transform:uppercase; font-weight:800}

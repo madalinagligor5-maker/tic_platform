@@ -140,3 +140,26 @@ CREATE TABLE IF NOT EXISTS predari (
   evaluat_la    timestamptz,
   PRIMARY KEY (sarcina_id, elev_id)
 );
+
+-- Escape room-uri create de profesor: elevii intră cu un cod scurt, fără cont.
+CREATE TABLE IF NOT EXISTS escape_room (
+  id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  profesor_id  uuid NOT NULL REFERENCES profesori(id) ON DELETE CASCADE,
+  cod          text NOT NULL UNIQUE,
+  titlu        text NOT NULL,
+  intrebari    jsonb NOT NULL,          -- [{ q, o:[2-4 variante], c:indexul corect, e:explicație }]
+  deschis      boolean NOT NULL DEFAULT true,
+  creat_la     timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS escape_room_prof_idx ON escape_room (profesor_id);
+
+-- Rezultatele jucătorilor (nume sau echipă, fără cont). Scorul e raportat de joc, deci orientativ.
+CREATE TABLE IF NOT EXISTS escape_rezultat (
+  id        bigserial PRIMARY KEY,
+  room_id   uuid NOT NULL REFERENCES escape_room(id) ON DELETE CASCADE,
+  nume      text NOT NULL,
+  corecte   integer NOT NULL,
+  total     integer NOT NULL,
+  la        timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS escape_rezultat_room_idx ON escape_rezultat (room_id);

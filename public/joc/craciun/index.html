@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#b3202f">
-<meta name="description" content="Misiunea de Crăciun: escape room de informatică pentru clasele V–XII, cu enigme, cifruri și cadouri-surpriză.">
+<meta name="description" content="Misiunea de Crăciun: escape room de informatică și siguranță pe internet pentru clasele V–XII, cu enigme, cifruri și cadouri-surpriză.">
 <title>Misiunea de Crăciun – escape room de informatică</title>
 <link rel="stylesheet" href="/joc/craciun/joc.css">
 </head>
@@ -21,7 +21,7 @@
     <svg class="brad brad-tr" aria-hidden="true"><use href="#crenga"/></svg>
     <div id="ghirl-box" aria-hidden="true"></div>
     <h1>MISIUNEA DE CRĂCIUN</h1>
-    <p>Escape room de informatică</p>
+    <p>Escape room de informatică și siguranță online</p>
   </header>
 
   <!-- ===== START ===== -->
@@ -32,7 +32,9 @@
       <p class="poveste">Calculatorul lui Moș Crăciun s-a blocat chiar în Ajun, iar elfii au încurcat toate cadourile. Treci prin <b>6 stații înzăpezite</b>, rezolvă enigmele și deblochează drumul până la Bradul magic!</p>
       <label class="camp" for="nume">Numele tău (sau al echipei)</label>
       <input type="text" id="nume" maxlength="30" autocomplete="off" placeholder="ex. Echipa Spiridușilor">
-      <label class="camp" id="l-clasa">Alege clasa</label>
+      <label class="camp" for="cod">Ai un cod de la profesor? <span class="optional">(opțional)</span></label>
+      <input type="text" id="cod" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ex. K7M4QX">
+      <label class="camp" id="l-clasa">Sau alege clasa</label>
       <div class="clase" role="radiogroup" aria-labelledby="l-clasa" id="clase"></div>
       <p class="eroare" id="eroare-start" role="alert"></p>
       <button class="btn" id="btn-start" type="button">Începe misiunea 🎄</button>
