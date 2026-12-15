@@ -109,7 +109,7 @@ input[type=text]{
 .sp{transition:stroke-dashoffset 1.6s ease-in-out}
 .sp.on{stroke-dashoffset:0}
 .sclip{animation:sclipire 2.6s ease-in-out infinite; transform-box:fill-box; transform-origin:center}
-.flacara{animation:pâlpâie 2.2s ease-in-out infinite}
+.flacara{animation:palpaie 2.2s ease-in-out infinite}
 .fin.on .stea{animation:puls 1.4s ease-in-out infinite}
 .fin.on .lum{opacity:1}
 .fin .lum{opacity:0; transition:opacity 1s}
@@ -117,7 +117,7 @@ input[type=text]{
 @keyframes tremur{0%,100%{transform:translate(var(--tx),var(--ty)) scale(.86)}25%{transform:translate(calc(var(--tx) - 6px),var(--ty)) scale(.86)}75%{transform:translate(calc(var(--tx) + 6px),var(--ty)) scale(.86)}}
 @keyframes aprins{0%{filter:brightness(1)}30%{filter:brightness(1.5) drop-shadow(0 0 12px #ffd45e)}100%{filter:brightness(1)}}
 @keyframes sclipire{0%,100%{opacity:.15; transform:scale(.5) rotate(0)}50%{opacity:1; transform:scale(1.15) rotate(25deg)}}
-@keyframes pâlpâie{0%,100%{opacity:.8}50%{opacity:1}}
+@keyframes palpaie{0%,100%{opacity:.8}50%{opacity:1}}
 
 /* ===== Foaie întrebare ===== */
 .foaie{position:fixed; inset:0; z-index:40; display:flex; align-items:flex-end; justify-content:center; background:rgba(40,12,16,.62); animation:aparitie .25s ease-out}
@@ -204,3 +204,58 @@ input[type=text]{
 .ascuns{position:absolute}
 .centru{text-align:center}
 .stea{transform-box:fill-box;transform-origin:center}
+
+/* ===== Ilustrații și animații (art.js) ===== */
+#ghirl-box{position:absolute; left:0; right:0; bottom:-14px; pointer-events:none; z-index:1}
+.ghirlanda{display:block; width:100%; height:28px}
+.hero-box{margin:0 auto 14px; max-width:520px; border-radius:20px; overflow:hidden; border:3px solid #d9a93a; box-shadow:0 8px 24px rgba(60,20,10,.35), inset 0 0 0 2px #fff3c4}
+.hero{display:block; width:100%; height:auto}
+.hero-box .stl{animation:sclipire 3s ease-in-out infinite; transform-box:fill-box; transform-origin:center}
+.fer-h{animation:palpaie 3.2s ease-in-out infinite}
+.fer-h.f1{animation-delay:.8s}.fer-h.f2{animation-delay:1.7s}
+@keyframes palpaie{0%,100%{opacity:.75}50%{opacity:1}}
+
+.aurora{transform-box:fill-box; transform-origin:center; animation:unduie 9s ease-in-out infinite}
+.aurora.a2{animation-duration:12s; animation-direction:reverse}
+@keyframes unduie{0%,100%{opacity:.55; transform:translateX(-6px) scaleY(1)}50%{opacity:.95; transform:translateX(8px) scaleY(1.12)}}
+.bokeh{animation:pluteste 7s ease-in-out infinite}
+.bokeh.b1{animation-duration:9s; animation-delay:1s}.bokeh.b2{animation-duration:11s; animation-delay:2s}
+@keyframes pluteste{0%,100%{opacity:.35}50%{opacity:.85}}
+
+.cs .fer{fill:#46546a}
+.cs.on .fer{fill:url(#gFereastra)}
+.cs .lum{opacity:0}
+.cs.on .lum{opacity:.9; animation:licar 3s ease-in-out infinite}
+@keyframes licar{0%,100%{opacity:.75}50%{opacity:1}}
+.fum circle{opacity:0; transform-box:fill-box; transform-origin:center; animation:fum 4s ease-out infinite}
+.fum .f1 circle,.fum circle.f1{animation-delay:1.3s}.fum circle.f2{animation-delay:2.6s}
+@keyframes fum{0%{opacity:0; transform:translate(0,0) scale(.5)}20%{opacity:.7}100%{opacity:0; transform:translate(10px,-34px) scale(1.7)}}
+.bec{animation:bec 1.6s ease-in-out infinite}
+.bec.c1{animation-delay:.4s}.bec.c2{animation-delay:.8s}.bec.c3{animation-delay:1.2s}
+@keyframes bec{0%,100%{opacity:.35}50%{opacity:1}}
+.rot{transform-box:fill-box; transform-origin:center; animation:roteste 6s linear infinite}
+.rot-lent{transform-box:fill-box; transform-origin:center; animation:roteste 14s linear infinite}
+@keyframes roteste{to{transform:rotate(360deg)}}
+.bob{animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.stea-c,.stea{animation:puls 2.2s ease-in-out infinite}
+.bufnita .ochi{transform-box:fill-box; transform-origin:center; animation:clipeste 4.5s infinite}
+@keyframes clipeste{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.om .brat{transform-box:fill-box; transform-origin:0% 100%; animation:saluta 2.4s ease-in-out infinite}
+@keyframes saluta{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+.cs .eticheta{pointer-events:none}
+
+/* cărarea aprinsă + sania cu Rudolf */
+.sp{stroke-dasharray:1; stroke-dashoffset:1}
+.sp.glow{opacity:0}
+.sp.glow.on{opacity:.55}
+#mascota{pointer-events:none}
+#mascota-in{filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
+.scan{animation:scanteie 1s ease-out forwards; transform-box:fill-box; transform-origin:center}
+@keyframes scanteie{0%{opacity:1; transform:scale(1)}100%{opacity:0; transform:translateY(10px) scale(.2)}}
+.sania-cer{display:none}
+
+/* cadoul din depozit */
+.rand-cadou{display:flex; justify-content:center; margin:6px 0}
+.cadou-svg .raze-rot{transform-box:fill-box; transform-origin:center; animation:roteste 12s linear infinite}
+.foaie-in::before{content:""; display:block; height:8px; margin:-2px -2px 10px; border-radius:8px 8px 0 0; background:repeating-linear-gradient(135deg,#c9202e 0 14px,#fff 14px 28px)}

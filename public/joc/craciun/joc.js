@@ -188,67 +188,21 @@ function cale(i){ // segment între nodul i și i+1
   const [x1,y1]=NODURI[i], [x2,y2]=NODURI[i+1], dx=(x2-x1)*.55;
   return `M${x1} ${y1} C${x1+dx} ${y1}, ${x2-dx} ${y2}, ${x2} ${y2}`;
 }
-function sclipiri(){
-  const pts=[[30,60],[360,40],[200,150],[40,300],[370,380],[210,420],[30,560],[380,700],[220,760],[40,860],[360,940],[160,980],[250,260],[60,150],[350,200],[180,610],[350,620],[200,900]];
-  return pts.map(([x,y],k)=>`<path class="sclip" d="M0-7 L2-2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2-2Z" fill="#f0c030" transform="translate(${x} ${y})" data-d="${(k*.37%2.6).toFixed(2)}"/>`).join('');
-}
-function bradMic(x,y,s){
-  return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-4" y="20" width="8" height="10" fill="#6b3f1c"/>
-   <path d="M0-34 L20-4 H-20Z" fill="#2f8f4e" stroke="#0f4f2d" stroke-width="1.5"/><path d="M0-18 L26 14 H-26Z" fill="#2b8447" stroke="#0f4f2d" stroke-width="1.5"/><path d="M0-4 L32 24 H-32Z" fill="#26753f" stroke="#0f4f2d" stroke-width="1.5"/>
-   <path d="M-12-8 Q0-2 12-8 L8-14 Q0-8 -8-14Z" fill="#fff" opacity=".9"/><path d="M-20 10 Q-10 16 0 10 Q10 16 20 10 L24 16 H-24Z" fill="#fff" opacity=".9"/></g>`;
-}
-function casuta(k){
-  const [x,y]=NODURI[k], s=STATII[k-1], cul=s.cul;
-  return `<g class="cs bl" data-k="${k}" transform="translate(${x} ${y}) scale(.86)" role="button" tabindex="0" aria-label="Stația ${k}: ${s.n}">
-   <ellipse cx="0" cy="48" rx="68" ry="10" fill="#dbe8f2"/>
-   <ellipse class="lum" cx="23" cy="19" rx="38" ry="30" fill="#ffd45e" opacity=".0"/>
-   <g class="corp">
-    <rect x="-44" y="-6" width="88" height="52" rx="4" fill="${cul}" stroke="#4a2a12" stroke-width="2.5"/>
-    <rect x="-44" y="30" width="88" height="16" fill="#000" opacity=".12"/>
-    <rect x="20" y="-52" width="16" height="30" fill="#8a4a2c" stroke="#4a2a12" stroke-width="2.5"/><path d="M17-52 h22 q-2-8-11-6 q-9-2-11 6z" fill="#fff"/>
-    <path d="M-60-4 L0-56 L60-4Z" fill="#7a2a1e" stroke="#4a2a12" stroke-width="2.5" stroke-linejoin="round"/>
-    <path d="M-38-22 L0-56 L38-22 Q30-12 22-21 Q14-10 6-20 Q-2-10 -10-20 Q-18-11 -26-20 Q-34-14 -38-22Z" fill="#fff"/>
-    <rect x="-30" y="12" width="24" height="34" rx="12" ry="12" fill="#6b3f1c" stroke="#4a2a12" stroke-width="2.5"/><circle cx="-12" cy="31" r="2.2" fill="#f0c030"/>
-    <circle cx="-18" cy="20" r="6.5" fill="none" stroke="#1f7a46" stroke-width="3.5"/><circle cx="-18" cy="26" r="2" fill="#d9232f"/>
-    <rect class="fer" x="11" y="8" width="26" height="24" rx="3" stroke="#4a2a12" stroke-width="2.5"/>
-    <path d="M24 8 V32 M11 20 H37" stroke="#4a2a12" stroke-width="2"/>
-    <path d="M-44-6 q6 7 12 1 q6 7 12 0 q6 7 12 0 q6 6 12 0 q6 7 12 1 q6 6 12 -1 q6 7 12 1 L44-9 L-44-9Z" fill="#fff" opacity=".0"/>
-   </g>
-   <g><circle cx="-48" cy="-38" r="16" fill="#f0c030" stroke="#8a5d00" stroke-width="3"/><text x="-48" y="-37" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="900" fill="#5b2b00" font-family="Georgia,serif">${k}</text></g>
-   <g class="ok"><circle cx="50" cy="-38" r="14" fill="#1f8a4c" stroke="#0f4f2d" stroke-width="3"/><path d="M43-38 l5 6 l9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
-   <text class="lacat" x="30" y="-10" text-anchor="middle" font-size="26">🔒</text>
-   <g class="eticheta"><rect x="-86" y="58" width="172" height="28" rx="6" fill="#fdf0c8" stroke="#8a5a2b" stroke-width="2.5"/><circle cx="-86" cy="72" r="8" fill="#e8c98a" stroke="#8a5a2b" stroke-width="2.5"/><circle cx="86" cy="72" r="8" fill="#e8c98a" stroke="#8a5a2b" stroke-width="2.5"/>
-     <text x="0" y="72.5" text-anchor="middle" dominant-baseline="central" font-size="13.5" font-weight="800" fill="#4a2a12" font-family="Trebuchet MS,Segoe UI,sans-serif">${s.n}</text></g>
-   <g class="indiciu"><rect x="-52" y="-100" width="104" height="30" rx="15" fill="#c0222f" stroke="#fff" stroke-width="3"/><path d="M-8-70 L0-60 L8-70Z" fill="#c0222f"/><text x="0" y="-84" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="900" fill="#fff" font-family="Trebuchet MS,Segoe UI,sans-serif">Apasă aici!</text></g>
-  </g>`.replace(/<\/g>\s*$/,'</g>');
-}
 function harta(){
   const [sx,sy]=NODURI[0], [fx,fy]=NODURI[7];
-  let svg=`<defs>
-   <pattern id="dungi" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="14" fill="#c0222f"/><rect x="7" width="7" height="14" fill="#fff"/></pattern>
-   <linearGradient id="nea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfeaf3"/></linearGradient>
-  </defs>`;
-  svg+=`<g aria-hidden="true">${bradMic(36,380,1.05)}${bradMic(370,700,.95)}${bradMic(30,780,.8)}${bradMic(365,120,.9)}${bradMic(200,500,.7)}${bradMic(205,150,.7)}${bradMic(355,930,.85)}${bradMic(190,860,.6)}</g>`;
-  svg+=`<path d="M-20 985 Q60 940 150 965 Q250 930 330 960 Q380 945 420 975 L420 1010 L-20 1010Z" fill="url(#nea)"/>`;
+  let svg=ART.scena();
   for(let i=0;i<7;i++){
-    svg+=`<path d="${cale(i)}" fill="none" stroke="#ffd34d" stroke-width="12" stroke-linecap="round" opacity=".9" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" class="sp" id="sp${i}"/>`;
-    svg+=`<path d="${cale(i)}" fill="none" stroke="#c0222f" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="0.1 11"/>`;
+    svg+=`<path d="${cale(i)}" fill="none" stroke="#ffe58a" stroke-width="20" stroke-linecap="round" opacity=".55" filter="url(#fMoale)" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" class="sp glow" id="spg${i}"/>`;
+    svg+=`<path d="${cale(i)}" fill="none" stroke="#ffcf3a" stroke-width="11" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" class="sp" id="sp${i}"/>`;
+    svg+=`<path d="${cale(i)}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".7" stroke-dasharray="0.1 14"/>`;
+    svg+=`<path d="${cale(i)}" fill="none" stroke="#c9202e" stroke-width="5.6" stroke-linecap="round" stroke-dasharray="0.1 11"/>`;
+    svg+=`<path d="${cale(i)}" id="pt${i}" fill="none" stroke="none"/>`;
   }
-  svg+=`<g aria-hidden="true">${sclipiri()}</g>`;
-  // START: stâlp de acadea
-  svg+=`<g transform="translate(${sx} ${sy})" aria-label="Start"><ellipse cx="0" cy="48" rx="50" ry="9" fill="#dbe8f2"/>
-    <path d="M0 40 V-48 Q0-78 26-78 Q52-78 52-52" fill="none" stroke="#4a2a12" stroke-width="20" stroke-linecap="round"/>
-    <path d="M0 40 V-48 Q0-78 26-78 Q52-78 52-52" fill="none" stroke="url(#dungi)" stroke-width="15" stroke-linecap="round"/>
-    <g><rect x="-62" y="58" width="124" height="28" rx="6" fill="#fdf0c8" stroke="#8a5a2b" stroke-width="2.5"/><text x="0" y="72.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="900" fill="#c0222f" font-family="Trebuchet MS,Segoe UI,sans-serif">START</text></g></g>`;
-  for(let k=1;k<=6;k++) svg+=casuta(k);
-  // FINAL: bradul cu stea
-  svg+=`<g class="fin" id="fin" transform="translate(${fx} ${fy})"><ellipse cx="0" cy="48" rx="60" ry="10" fill="#dbe8f2"/>
-    <circle class="lum" cx="0" cy="-20" r="62" fill="#ffd45e" opacity=".35"/>
-    <rect x="-7" y="36" width="14" height="14" fill="#6b3f1c"/>
-    <path d="M0-52 L30-12 H-30Z" fill="#2f8f4e" stroke="#0f4f2d" stroke-width="2.5" stroke-linejoin="round"/><path d="M0-28 L40 14 H-40Z" fill="#2b8447" stroke="#0f4f2d" stroke-width="2.5" stroke-linejoin="round"/><path d="M0-4 L50 40 H-50Z" fill="#26753f" stroke="#0f4f2d" stroke-width="2.5" stroke-linejoin="round"/>
-    <circle cx="-14" cy="-6" r="4.5" fill="#d9232f"/><circle cx="12" cy="-14" r="4.5" fill="#f0c030"/><circle cx="-22" cy="22" r="4.5" fill="#f0c030"/><circle cx="20" cy="18" r="4.5" fill="#d9232f"/><circle cx="0" cy="26" r="4.5" fill="#7a4cb3"/>
-    <path class="stea" d="M0-78 L6-62 L23-62 L9-52 L14-36 L0-46 L-14-36 L-9-52 L-23-62 L-6-62Z" fill="#f0c030" stroke="#b8860b" stroke-width="2.5" stroke-linejoin="round"/>
-    <rect x="-62" y="58" width="124" height="28" rx="6" fill="#fdf0c8" stroke="#8a5a2b" stroke-width="2.5"/><text x="0" y="72.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="900" fill="#1f7a46" font-family="Trebuchet MS,Segoe UI,sans-serif">FINAL</text></g>`;
+  svg+=ART.start(sx,sy);
+  for(let k=1;k<=6;k++) svg+=ART.casutaK(k,NODURI[k][0],NODURI[k][1],STATII[k-1].n);
+  svg+=ART.final(fx,fy);
+  svg+=`<g class="sania-cer" aria-hidden="true"><g transform="scale(.5)">${ART.sanie()}</g></g>`;
+  svg+=`<g id="urma" aria-hidden="true"></g><g id="mascota" aria-hidden="true"><g id="mascota-in"><g transform="translate(-34 -4) scale(.5)">${ART.sanie()}</g></g></g>`;
   $('harta').innerHTML=svg;
   document.querySelectorAll('.sclip').forEach(p=>{ p.style.animationDelay=p.dataset.d+'s'; });
   document.querySelectorAll('.cs').forEach(g=>{
@@ -256,6 +210,44 @@ function harta(){
     g.addEventListener('click',()=>atingeStatie(k));
     g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault(); atingeStatie(k);} });
   });
+  mascotaInit();
+}
+/* ----- mascota: sania cu Rudolf merge pe cărare ----- */
+let MS={lung:[],s:0,anim:0};
+function pozMascota(s){
+  const i=Math.min(6,Math.floor(s)), t=Math.max(0,Math.min(1,s-i)), p=$('pt'+i), L=MS.lung[i];
+  const a=p.getPointAtLength(L*t), b=p.getPointAtLength(Math.min(L,L*t+2)), c=p.getPointAtLength(Math.max(0,L*t-2));
+  return {x:a.x,y:a.y,dx:b.x-c.x,dy:b.y-c.y};
+}
+function deseneazaMascota(s){
+  const q=pozMascota(s); let ang=Math.atan2(q.dy,q.dx), flip=1;
+  if(q.dx<0){ flip=-1; ang=Math.atan2(q.dy,-q.dx)*-1*-1; }
+  ang=Math.max(-.5,Math.min(.5,ang));
+  $('mascota').setAttribute('transform',`translate(${q.x.toFixed(1)} ${(q.y-22).toFixed(1)})`);
+  $('mascota-in').setAttribute('transform',`scale(${flip} 1) rotate(${(ang*57.3*(flip)).toFixed(1)})`);
+  return q;
+}
+function mascotaInit(){
+  MS={lung:[...Array(7)].map((_,i)=>$('pt'+i).getTotalLength()),s:0.04,anim:0};
+  deseneazaMascota(MS.s); mutaMascota(J?J.statia:0,true);
+}
+function mutaMascota(statia,rapid){
+  const tinta=statia+.72; cancelAnimationFrame(MS.anim);
+  if(rapid||redus()){ MS.s=tinta; deseneazaMascota(tinta); return; }
+  const de=MS.s, dur=Math.max(900,Math.abs(tinta-de)*1900), t0=performance.now(); let ultima=0;
+  (function pas(now){
+    const u=Math.min(1,(now-t0)/dur), e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+    MS.s=de+(tinta-de)*e; const q=deseneazaMascota(MS.s);
+    if(now-ultima>70){ ultima=now; scanteie(q.x,q.y); }
+    if(u<1) MS.anim=requestAnimationFrame(pas);
+  })(t0);
+}
+function scanteie(x,y){
+  const g=$('urma'); if(!g) return;
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d','M0-5 L1.5-1.5 L5 0 L1.5 1.5 L0 5 L-1.5 1.5 L-5 0 L-1.5-1.5Z'); p.setAttribute('class','scan');
+  p.setAttribute('fill',Math.random()<.5?'#ffd34d':'#fff'); p.setAttribute('transform',`translate(${(x+(Math.random()-.5)*10-6).toFixed(1)} ${(y-14+(Math.random()-.5)*10).toFixed(1)})`);
+  g.append(p); setTimeout(()=>p.remove(),1000);
 }
 function actualizeazaHarta(aprinde){
   document.querySelectorAll('.cs').forEach(g=>{
@@ -264,7 +256,8 @@ function actualizeazaHarta(aprinde){
     g.classList.toggle('on',k<=J.statia+1); g.classList.toggle('bl',k>J.statia+1);
     g.setAttribute('aria-label',`Stația ${k}: ${STATII[k-1].n}${gata?' – terminată':cur?' – apasă pentru întrebări':' – blocată'}`);
   });
-  for(let i=0;i<7;i++){ const p=$('sp'+i); if(p) p.classList.toggle('on',i<=J.statia); }
+  for(let i=0;i<7;i++){ const on=i<=J.statia; ['sp','spg'].forEach(pf=>{ const p=$(pf+i); if(p) p.classList.toggle('on',on); }); }
+  if(MS.lung.length && MS.tinta!==J.statia){ MS.tinta=J.statia; mutaMascota(J.statia,false); }
   $('fin').classList.toggle('on',J.statia>=6);
   if(aprinde){ const g=document.querySelector(`.cs[data-k="${aprinde}"]`); if(g){g.classList.add('aprins'); setTimeout(()=>g.classList.remove('aprins'),1100);} }
   $('b-scor').textContent=`✔ ${J.corecte}   ✖ ${J.gresite}`;
@@ -315,14 +308,8 @@ function arataCadou(){
   $('f-tip').textContent='Ce ascunde cutia?';
   $('f-fb').hidden=true; $('f-urm').hidden=true;
   const corp=$('f-corp'); corp.replaceChildren();
-  corp.innerHTML=`<p class="f-q">În depozit stă un cadou mare, legat cu fundă. Elfii spun că nimeni nu l-a deschis încă!</p>
-   <div class="rand-cadou"><svg class="cadou-svg sare" id="cadou" viewBox="0 0 200 200" role="img" aria-label="Cadou închis">
-     <g class="raze"><g stroke="#f0c030" stroke-width="6" stroke-linecap="round"><path d="M100 20 V-2"/><path d="M40 40 L24 24"/><path d="M160 40 L176 24"/><path d="M14 100 H-4"/><path d="M186 100 H204"/></g></g>
-     <rect x="30" y="100" width="140" height="82" rx="8" fill="#c0222f" stroke="#7a0f19" stroke-width="4"/>
-     <rect x="90" y="100" width="20" height="82" fill="#f0c030" stroke="#b8860b" stroke-width="3"/>
-     <g class="capac"><rect x="22" y="74" width="156" height="32" rx="8" fill="#d9232f" stroke="#7a0f19" stroke-width="4"/><rect x="90" y="74" width="20" height="32" fill="#f0c030" stroke="#b8860b" stroke-width="3"/>
-       <path d="M100 74 C60 30 30 60 70 74Z" fill="#f0c030" stroke="#b8860b" stroke-width="3"/><path d="M100 74 C140 30 170 60 130 74Z" fill="#f0c030" stroke="#b8860b" stroke-width="3"/><circle cx="100" cy="72" r="8" fill="#ffd75a" stroke="#b8860b" stroke-width="3"/></g>
-   </svg></div>`;
+  corp.innerHTML=`<p class="f-q">În depozit stă un cadou mare, legat cu fundă. Elfii spun că nimeni nu l-a deschis încă!</p><div class="rand-cadou">${ART.cadou()}</div>`;
+  document.querySelectorAll('#f-corp .sclip').forEach(p=>{ p.style.animationDelay=p.dataset.d+'s'; });
   const b=el('button',{class:'btn auriu',type:'button',text:'Deschide cadoul 🎁'});
   b.addEventListener('click',()=>{
     const c=$('cadou'); c.classList.remove('sare'); c.classList.add('deschis'); confetti(110); b.disabled=true;
@@ -487,4 +474,10 @@ $('ajutor').addEventListener('click',e=>{ if(e.target===$('ajutor')) inchideAj()
 addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('ajutor').hidden) inchideAj(); });
 $('f-titlu').setAttribute('tabindex','-1');
 
-deseneazaClase(); arata('start'); zPorneste();
+function initArta(){
+  $('defs-glob').innerHTML=`<defs>${ART.defs()}${ART.crenga()}</defs>`;
+  $('hero-box').innerHTML=ART.hero(); $('ghirl-box').innerHTML=ART.ghirlanda();
+  document.querySelectorAll('.stl').forEach(p=>{ p.style.animationDelay=p.dataset.d+'s'; });
+  if(redus()) document.querySelectorAll('animateMotion').forEach(a=>a.remove());
+}
+initArta(); deseneazaClase(); arata('start'); zPorneste();
