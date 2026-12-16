@@ -433,6 +433,42 @@ const ART = (() => {
     </svg>`;
   }
 
-  return { defs, scena, casutaK, start, final, sanie, hero, ghirlanda, crenga, cadou, shade, PAL };
+  /* ---------- Variantă cu imagini ilustrate (img/*.webp) ---------- */
+  const IMG = '/joc/craciun/img/';
+  const imagine = (nume, x, y, w, h = w) => `<image href="${IMG}${nume}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`;
+  function fundalImg() {
+    return `<image href="${IMG}fundal.webp" x="0" y="0" width="400" height="1000" preserveAspectRatio="xMidYMid slice"/>
+      ${sclipire(60, 110, .9, 0.2)}${sclipire(340, 70, .8, 1.1)}${sclipire(210, 260, 1, 0.6)}${sclipire(70, 420, .8, 1.6)}${sclipire(350, 480, .9, 0.3)}${sclipire(200, 640, 1, 1.3)}${sclipire(60, 800, .8, 0.9)}${sclipire(345, 900, .9, 1.8)}`;
+  }
+  function casutaImg(k, x, y, nume) {
+    return `<g class="cs bl" data-k="${k}" transform="translate(${x} ${y}) scale(.86)" role="button" tabindex="0" aria-label="Stația ${k}: ${nume}">
+      <circle class="lum" cx="0" cy="-14" r="104" fill="url(#gHalo)"/>
+      <g class="corp">${imagine('casa-' + k, -100, -118, 200)}</g>
+      ${sclipire(-70, -70, .7, 0.1 * k)}${sclipire(72, -40, .6, 0.5 + 0.1 * k)}
+      <g class="ins"><circle cx="-78" cy="-70" r="18" fill="url(#gBilaAur)" stroke="#7a5200" stroke-width="3" filter="url(#fUmbra)"/>
+        <circle cx="-78" cy="-70" r="13" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.4"/>
+        <text x="-78" y="-69" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="900" fill="#5a2a00" font-family="Georgia,serif">${k}</text></g>
+      <g class="ok"><circle cx="76" cy="-70" r="16" fill="#1f9a55" stroke="#0f4f2d" stroke-width="3" filter="url(#fUmbra)"/><path d="M68-70 l6 7 l11-13" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <text class="lacat" x="0" y="-20" text-anchor="middle" font-size="34">🔒</text>
+      <g class="eticheta" filter="url(#fUmbra)"><path d="M-84 66 h168 q4 0 4 4 v20 q0 4-4 4 h-168 q-4 0-4-4 v-20 q0-4 4-4Z" fill="#fdf0c8" stroke="#8a5a2b" stroke-width="2.4"/>
+        <path d="M-84 66 q-12 2-10 14 q-2 10 12 14" fill="#e8c98a" stroke="#8a5a2b" stroke-width="2.4"/><path d="M84 66 q12 2 10 14 q2 10-12 14" fill="#e8c98a" stroke="#8a5a2b" stroke-width="2.4"/>
+        <text x="0" y="81" text-anchor="middle" dominant-baseline="central" font-size="13.5" font-weight="800" fill="#4a2a12" font-family="Trebuchet MS,Segoe UI,sans-serif">${nume}</text></g>
+      <g class="indiciu"><rect x="-54" y="-136" width="108" height="30" rx="15" fill="url(#gRosu)" stroke="#fff" stroke-width="3" filter="url(#fUmbra)"/><path d="M-9-107 L0-96 L9-107Z" fill="#b01826" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+        <text x="0" y="-120.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="900" fill="#fff" font-family="Trebuchet MS,Segoe UI,sans-serif">Apasă aici!</text></g>
+    </g>`;
+  }
+  function startImg(x, y) {
+    return `<g transform="translate(${x} ${y})" aria-label="Start">${imagine('start', -85, -120, 170)}
+      <g filter="url(#fUmbra)"><rect x="-64" y="46" width="128" height="30" rx="7" fill="#fdf0c8" stroke="#8a5a2b" stroke-width="2.4"/><text x="0" y="61.5" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="900" fill="#c0222f" font-family="Trebuchet MS,Segoe UI,sans-serif">START</text></g></g>`;
+  }
+  function finalImg(x, y) {
+    return `<g class="fin" id="fin" transform="translate(${x} ${y})">
+      <circle class="lum" cx="0" cy="-20" r="110" fill="url(#gHalo)"/>
+      ${imagine('final', -100, -126, 200)}
+      <text x="0" y="-22" text-anchor="middle" dominant-baseline="central" font-size="30" font-weight="900" fill="#ffe27a" stroke="#7a0f19" stroke-width="1.2" paint-order="stroke" font-family="Georgia,serif" letter-spacing="2">FINAL</text>
+      ${sclipire(-60, -110, .9, 0.2)}${sclipire(70, -100, .8, 0.9)}</g>`;
+  }
+
+  return { defs, scena, casutaK, start, final, fundalImg, casutaImg, startImg, finalImg, sanie, hero, ghirlanda, crenga, cadou, shade, PAL };
 })();
 if (typeof window !== 'undefined') window.ART = ART;

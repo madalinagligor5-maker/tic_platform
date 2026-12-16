@@ -241,7 +241,7 @@ function confetti(n=150){
 
 /* ================== HARTA (SVG) ================== */
 const NODURI = [ // [x,y]: START, 1..6, FINAL
-  [70,925],[300,800],[100,680],[300,560],[100,440],[300,320],[100,200],[300,85]
+  [70,925],[300,800],[100,680],[300,560],[100,440],[300,320],[100,200],[300,112]
 ];
 const NS='http://www.w3.org/2000/svg';
 function cale(i){ // segment între nodul i și i+1
@@ -250,7 +250,7 @@ function cale(i){ // segment între nodul i și i+1
 }
 function harta(){
   const [sx,sy]=NODURI[0], [fx,fy]=NODURI[7];
-  let svg=ART.scena();
+  let svg=ART.fundalImg();
   for(let i=0;i<7;i++){
     svg+=`<path d="${cale(i)}" fill="none" stroke="#ffe58a" stroke-width="20" stroke-linecap="round" opacity=".55" filter="url(#fMoale)" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" class="sp glow" id="spg${i}"/>`;
     svg+=`<path d="${cale(i)}" fill="none" stroke="#ffcf3a" stroke-width="11" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" class="sp" id="sp${i}"/>`;
@@ -258,9 +258,9 @@ function harta(){
     svg+=`<path d="${cale(i)}" fill="none" stroke="#c9202e" stroke-width="5.6" stroke-linecap="round" stroke-dasharray="0.1 11"/>`;
     svg+=`<path d="${cale(i)}" id="pt${i}" fill="none" stroke="none"/>`;
   }
-  svg+=ART.start(sx,sy);
-  for(let k=1;k<=6;k++) svg+=ART.casutaK(k,NODURI[k][0],NODURI[k][1],STATII[k-1].n);
-  svg+=ART.final(fx,fy);
+  svg+=ART.startImg(sx,sy);
+  for(let k=1;k<=6;k++) svg+=ART.casutaImg(k,NODURI[k][0],NODURI[k][1],STATII[k-1].n);
+  svg+=ART.finalImg(fx,fy);
   svg+=`<g class="sania-cer" aria-hidden="true"><g transform="scale(.5)">${ART.sanie()}</g></g>`;
   svg+=`<g id="urma" aria-hidden="true"></g><g id="mascota" aria-hidden="true"><g id="mascota-in"><g transform="translate(-34 -4) scale(.5)">${ART.sanie()}</g></g></g>`;
   $('harta').innerHTML=svg;
