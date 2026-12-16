@@ -410,6 +410,12 @@ test('escape room cu cod: profesorul creează, elevii intră fără cont', async
   assert.strictEqual((await call('POST', '/api/profesor/escape', { titlu: 'Securitate', intrebari: intrebari.slice(0, 3) }, tp)).status, 400);
   assert.strictEqual((await call('POST', '/api/profesor/escape', { titlu: 'Securitate', intrebari: [{ ...intrebari[0], c: 5 }, ...intrebari.slice(1)] }, tp)).status, 400);
   assert.strictEqual((await call('POST', '/api/profesor/escape', { titlu: 'Securitate', intrebari: [{ ...intrebari[0], o: ['Da', 'da'] }, ...intrebari.slice(1)] }, tp)).status, 400);
+  const prea = Array.from({ length: 26 }, (_, i) => ({ q: `Întrebarea numărul ${i + 1}?`, o: ['Da', 'Nu'], c: 0 }));
+  assert.strictEqual((await call('POST', '/api/profesor/escape', { titlu: 'Prea multe', intrebari: prea }, tp)).status, 400);
+  const douazeci5 = await call('POST', '/api/profesor/escape', { titlu: 'Maxim', intrebari: prea.slice(0, 25) }, tp);
+  assert.strictEqual(douazeci5.status, 200);
+  assert.strictEqual(douazeci5.body.nrIntrebari, 25);
+  await call('DELETE', `/api/profesor/escape/${douazeci5.body.id}`, null, tp);
   const r = await call('POST', '/api/profesor/escape', { titlu: 'Securitate pe internet', intrebari }, tp);
   assert.strictEqual(r.status, 200);
   assert.match(r.body.cod, /^[A-Z2-9]{6}$/);

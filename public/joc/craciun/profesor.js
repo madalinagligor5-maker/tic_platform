@@ -71,10 +71,10 @@
   let lista;
   function renumeroteaza() {
     [...lista.children].forEach((b, i) => { b.querySelector('.nr').textContent = `Întrebarea ${i + 1}`; });
-    document.getElementById('nr-total').textContent = `${lista.children.length} întrebări (minimum 6, maximum 24)`;
+    document.getElementById('nr-total').textContent = `${lista.children.length} întrebări (minimum 6, maximum 25)`;
   }
   function adauga(date) {
-    if (lista.children.length >= 24) return;
+    if (lista.children.length >= 25) return;
     lista.append(cardIntrebare(date)); renumeroteaza();
   }
 
