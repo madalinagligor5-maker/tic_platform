@@ -193,7 +193,8 @@
         el('div', { class: 'titlu-r', text: c.titlu }),
         el('div', {}, el('span', { class: 'cod-mic', text: c.cod }), ' ', el('span', { class: 'pil', text: `${c.nrIntrebari} întrebări` }),
           el('span', { class: c.deschis ? 'pil' : 'pil inchis', text: c.deschis ? 'deschis' : 'închis' }),
-          c.jucatori ? el('span', { class: 'pil', text: `medie ${c.medie}%` }) : null),
+          c.jucatori ? el('span', { class: 'pil', text: `medie ${c.medie}%` }) : null,
+          c.zece ? el('span', { class: 'pil zece', text: `🏆 ${c.zece} cu nota 10` }) : null),
         el('div', { class: 'rand' }, rez, cp, deschide, del));
     }));
     R.replaceChildren(el('div', { class: 'card' }, el('h2', { text: 'Escape room-urile mele' }),
@@ -201,17 +202,24 @@
       el('div', { class: 'rand' }, nou)));
   }
 
-  async function detaliu(id) {
+  async function detaliu(id, doarZece) {
     const d = await api('GET', `/api/profesor/escape/${id}`);
-    const rows = d.rezultate.map((r) => el('tr', {}, el('td', { text: r.nume }), el('td', { text: `${r.corecte} / ${r.total}` }), el('td', { text: `${Math.round(r.corecte * 100 / r.total)}%` }), el('td', { text: new Date(r.la).toLocaleString('ro-RO') })));
+    const zece = (r) => r.corecte * 100 / r.total > 90;
+    const nrZece = d.rezultate.filter(zece).length;
+    const afisate = (doarZece ? d.rezultate.filter(zece) : d.rezultate).slice().sort((x, y) => (y.corecte / y.total) - (x.corecte / x.total) || new Date(y.la) - new Date(x.la));
+    const rows = afisate.map((r) => el('tr', { class: zece(r) ? 'rand-zece' : null }, el('td', { text: r.nume }), el('td', { text: `${r.corecte} / ${r.total}` }), el('td', { text: `${Math.round(r.corecte * 100 / r.total)}%` }), el('td', { text: zece(r) ? '🏆 Nota 10' : '' }), el('td', { text: new Date(r.la).toLocaleString('ro-RO') })));
     const inapoi = el('button', { class: 'btn mic gol', type: 'button', text: '← Înapoi' });
     inapoi.addEventListener('click', listare);
     const tipar = el('button', { class: 'btn mic', type: 'button', text: 'Tipărește' });
     tipar.addEventListener('click', () => window.print());
+    const filtru = el('button', { class: doarZece ? 'btn mic verde' : 'btn mic gol', type: 'button', text: doarZece ? `Arată toți (${d.rezultate.length})` : `🏆 Doar nota 10 (${nrZece})` });
+    filtru.addEventListener('click', () => detaliu(id, !doarZece));
     R.replaceChildren(el('div', { class: 'card' },
       el('h2', { text: d.titlu }), el('p', {}, 'Cod: ', el('span', { class: 'cod-mic', text: d.cod })),
-      el('p', { class: 'indiciu', text: 'Scorurile sunt trimise de joc la finalul fiecărei partide, deci sunt orientative.' }),
-      d.rezultate.length ? el('table', {}, el('thead', {}, el('tr', {}, ['Nume / echipă', 'Scor', 'Procent', 'Când'].map((t) => el('th', { text: t })))), el('tbody', {}, rows)) : el('p', { text: 'Încă nu a jucat nimeni.' }),
+      el('p', {}, el('span', { class: 'pil', text: `${d.rezultate.length} partide` }), el('span', { class: 'pil zece', text: `🏆 ${nrZece} cu nota 10` })),
+      el('p', { class: 'indiciu', text: 'Nota 10 = peste 90% răspunsuri corecte, ca în joc. Scorurile sunt trimise de joc la finalul fiecărei partide, deci sunt orientative.' }),
+      el('div', { class: 'rand' }, filtru),
+      afisate.length ? el('table', {}, el('thead', {}, el('tr', {}, ['Nume / echipă', 'Scor', 'Procent', 'Nota', 'Când'].map((t) => el('th', { text: t })))), el('tbody', {}, rows)) : el('p', { text: doarZece ? 'Încă nu a luat nimeni nota 10.' : 'Încă nu a jucat nimeni.' }),
       el('div', { class: 'rand' }, inapoi, tipar)));
   }
 

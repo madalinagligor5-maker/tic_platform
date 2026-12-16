@@ -441,6 +441,9 @@ test('escape room cu cod: profesorul creează, elevii intră fără cont', async
   const lista = (await call('GET', '/api/profesor/escape', null, tp)).body;
   assert.strictEqual(lista[0].jucatori, 1);
   assert.strictEqual(lista[0].nrIntrebari, 7);
+  assert.strictEqual(lista[0].zece, 0);
+  await call('POST', `/api/escape/${r.body.cod}/rezultat`, { nume: 'Echipa Zece', corecte: 7, total: 7 });
+  assert.strictEqual((await call('GET', '/api/profesor/escape', null, tp)).body[0].zece, 1);
 
   // Închis: elevii nu mai pot intra; șters: dispare.
   await call('POST', `/api/profesor/escape/${r.body.id}/stare`, { deschis: false }, tp);
